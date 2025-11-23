@@ -248,7 +248,6 @@ GameObject:
   - component: {fileID: 7038581314069762638}
   - component: {fileID: 1723190756362453008}
   - component: {fileID: 4260904617015755402}
-  - component: {fileID: 6596108955922571474}
   m_Layer: 0
   m_Name: G-Launcher
   m_TagString: Untagged
@@ -309,6 +308,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6cce766e84875146b4ed9a626b44af8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   holderAnimator: {fileID: 0}
   shootInput:
     m_UseReference: 1
@@ -347,48 +349,41 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: -9144943221082601901, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
   damage: 10
-  impactForce: 30
-  forwardForce: 30
-  verticalForce: 10
+  tempDamage: 0
   fireRate: 1
+  bulletSpreadAmount: 0.015
+  tempSpread: 0
   bulletsShot: 1
   playerCamera: {fileID: 0}
   muzzleFlash: {fileID: 1743301284569550, guid: 670dd84c5be95734bae4a464065b0015, type: 3}
+  impactEffect: {fileID: 0}
   bulletSpawn: {fileID: 3425722105995769495}
-  view: {fileID: 0}
-  projectileObject: {fileID: 5420259167029929832, guid: 4869659844568354f9e2b27066a8e2cd, type: 3}
   target: {fileID: 0}
   myWeaponHolder: {fileID: 1883641892033710597}
+  auto: 1
+  aiming: 0
+  tempfov: 0
+  animator: {fileID: 0}
   fovMultiplier: 1.5
   spreadDivision: 2
   SetInsteadOfDivide: 0
   animationSpeed: 1
+  nextTimeToFire: 0
   pause: {fileID: 0}
   spawnMenu: {fileID: 0}
   parentMuzzleFlash: 1
+  soundOnImpact: 0
+  impactAudioSource: {fileID: 0}
+  scoreAnimator: {fileID: 0}
+  scoreText: {fileID: 0}
+  ammoText: {fileID: 0}
+  impactForce: 30
   maxAmmo: 6
+  currentAmmo: 0
   reloadTime: 3
---- !u!114 &6596108955922571474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7702774691527969012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShowLayerWeightsInspector: 1
-  ShowParameterInspector: 1
-  m_SynchronizeParameters:
-  - Type: 9
-    SynchronizeType: 1
-    Name: Shoot
-  m_SynchronizeLayers:
-  - SynchronizeType: 0
-    LayerIndex: 0
+  forwardForce: 30
+  verticalForce: 10
+  projectileObject: {fileID: 5420259167029929832, guid: 4869659844568354f9e2b27066a8e2cd, type: 3}
 --- !u!1 &7960343067021408554
 GameObject:
   m_ObjectHideFlags: 0

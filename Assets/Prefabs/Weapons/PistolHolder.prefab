@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8043686111281645938}
   - component: {fileID: 5049251726323782787}
   - component: {fileID: 2394634964283956624}
-  - component: {fileID: 4859217803167204545}
   m_Layer: 0
   m_Name: Pistol
   m_TagString: IgnoreBullet
@@ -69,69 +68,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 1867556270743920596}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 064370a83d68ef34ba6761a444b0d821, type: 3}
+  m_Script: {fileID: 11500000, guid: 00a7d2bf623f8a14b85a6081361ba7e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  holderAnimator: {fileID: 0}
-  shootInput:
-    m_UseReference: 1
-    m_Action:
-      m_Name: Shoot Input
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 9a4f7ce3-e426-45cd-bef9-a5a7c9914b2a
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-    m_Reference: {fileID: 636311796354552635, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
-  aimInput:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Aim Input
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: f57bcfba-8474-4a0f-ae6f-0f5c50c0900a
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-    m_Reference: {fileID: 0}
-  reloadInput:
-    m_UseReference: 1
-    m_Action:
-      m_Name: 
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: f5076a60-d698-4fd6-b8f5-041dd176b037
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-    m_Reference: {fileID: -9144943221082601901, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  holderAnimator: {fileID: 8043686111281645938}
+  InputRefs: {fileID: 11400000, guid: df6033504e3bc3a4c92539ad7b1fcf78, type: 2}
   damage: 10
-  range: 100
-  impactForce: 100
-  fireRate: 3
+  tempDamage: 0
+  fireRate: 15
   bulletSpreadAmount: 0.015
+  tempSpread: 0
   bulletsShot: 1
   playerCamera: {fileID: 0}
-  muzzleFlash: {fileID: 1743301284569550, guid: ad2ab49d0a2a17148bd51c93d977bdbc, type: 3}
-  impactEffect: {fileID: 1743301284569550, guid: e36ee662c26f30149900dded9f2c7086, type: 3}
-  bulletSpawn: {fileID: 5958839832030425038}
-  view: {fileID: 0}
+  muzzleFlash: {fileID: 0}
+  impactEffect: {fileID: 0}
+  bulletSpawn: {fileID: 0}
   target: {fileID: 0}
-  myWeaponHolder: {fileID: 960508909357757442}
+  myWeaponHolder: {fileID: 0}
+  auto: 1
+  aiming: 0
+  tempfov: 0
+  animator: {fileID: 0}
   fovMultiplier: 1.5
   spreadDivision: 2
   SetInsteadOfDivide: 0
   animationSpeed: 1
-  pause: {fileID: 0}
-  spawnMenu: {fileID: 0}
+  nextTimeToFire: 0
   parentMuzzleFlash: 1
-  soundOnImpact: 1
+  soundOnImpact: 0
+  impactAudioSource: {fileID: 0}
+  scoreAnimator: {fileID: 0}
+  impactForce: 30
   maxAmmo: 15
-  reloadTime: 2.4
+  currentAmmo: 0
+  reloadTime: 1
+  range: 100
 --- !u!82 &2394634964283956624
 AudioSource:
   m_ObjectHideFlags: 0
@@ -142,7 +116,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 6673405502460083346, guid: db0ab4b14a4240d47a2280ca7c0d15cd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: d544dfd1496f9ef44bf70ae7f58b20be, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d544dfd1496f9ef44bf70ae7f58b20be, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -229,30 +203,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &4859217803167204545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1867556270743920596}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShowLayerWeightsInspector: 1
-  ShowParameterInspector: 1
-  m_SynchronizeParameters:
-  - Type: 9
-    SynchronizeType: 1
-    Name: Shoot
-  - Type: 4
-    SynchronizeType: 0
-    Name: Reload
-  m_SynchronizeLayers:
-  - SynchronizeType: 0
-    LayerIndex: 0
 --- !u!1 &2607129958523026248
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,7 +1,7 @@
 using Mirror;
 using TMPro;
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 public class PlayersInLobby : MonoBehaviour
 {

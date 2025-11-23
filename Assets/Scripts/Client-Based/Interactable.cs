@@ -1,9 +1,9 @@
 using Mirror;
 using UnityEngine;
 using UnityEngine.Events;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class Interactable : NetworkBehaviour {
+public class Interactable : MonoBehaviourNetwork {
     // Serialized
     [SerializeField]
     UnityEvent onPressedEvent;
@@ -17,38 +17,35 @@ public class Interactable : NetworkBehaviour {
     UnityEvent ToggleOff;
     [SerializeField]
     bool isToggleInteractable;
-    [SerializeField]
+    [SerializeField, SyncVar]
     public bool isToggled = false;
-    // Not Serialized
-    NetworkView view;
 
     void Start () {
-        view = GetComponentInParent<NetworkView>();
     }
 
     [RPC]
     public void Pressed() {
-        view.RequestOwnership();
+        networkView.RequestOwnership();
         onPressedEvent.Invoke();
     }
     [RPC]
     public void Performed() {
-        view.RequestOwnership();
+        networkView.RequestOwnership();
         onPerformedEvent.Invoke();
         if (isToggleInteractable) {
-            view.RPC("Toggle", RpcTarget.All);
+            networkView.RPC("Toggle", RpcTarget.All);
         }
     }
     [RPC]
     public void Released() {
-        view.RequestOwnership();
+        networkView.RequestOwnership();
         onReleasedEvent.Invoke();
     }
 
     [RPC]
     public void Toggle() {
-        view.RequestOwnership();
-        if(view.IsMine) {
+        networkView.RequestOwnership();
+        if(networkView.IsMine) {
             isToggled = !isToggled;
         }
         if (isToggled) {

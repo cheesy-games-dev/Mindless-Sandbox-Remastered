@@ -1,5 +1,5 @@
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 public class ChatScript : MonoBehaviour
 {

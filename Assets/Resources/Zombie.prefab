@@ -2324,6 +2324,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aff3c0176d66a1a42bbd478a097ed224, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   thisGuysRig: {fileID: 456677691655674591}
   objects:
   - {fileID: 189833091109243962}
@@ -2333,7 +2336,6 @@ MonoBehaviour:
   hands:
   - {fileID: 0}
   - {fileID: 0}
-  view: {fileID: 0}
 --- !u!114 &1439219182054066382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2385,7 +2387,6 @@ MonoBehaviour:
   RespawnEvent:
     m_PersistentCalls:
       m_Calls: []
-  view: {fileID: 0}
   damageVignette: {fileID: 0}
   healthBar: {fileID: 0}
   isPlayer: 0
@@ -2407,9 +2408,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   isStatic: 0
   getPhotonViewAutomatically: 1
-  view: {fileID: 0}
   transformView: {fileID: 0}
 --- !u!54 &3221600917776806880
 Rigidbody:
@@ -2516,8 +2519,9 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
-  allowClientAuthorityOverride: 1
-  behavioursToBeScanned: []
+  behavioursToBeScanned:
+  - {fileID: 1444284367368826147}
+  - {fileID: 1439219182054066382}
 --- !u!1 &6262103705417422887
 GameObject:
   m_ObjectHideFlags: 0

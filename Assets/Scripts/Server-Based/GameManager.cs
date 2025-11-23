@@ -3,10 +3,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using WrappedNetworking;
+using UnityEngine.Networking;
+using Game;
 
 [RequireComponent(typeof(NetworkView))]
-public class GameManager : NetworkBehaviour
+public class GameManager : MonoBehaviourNetwork
 {
     public float maxPoints;
     public TMP_Text maxPoint_TMP;
@@ -30,16 +31,6 @@ public class GameManager : NetworkBehaviour
 
     public UnityEvent gameEndEvent;
 
-    public Animator gameEndAnimator;
-
-    public TMP_Text gameEndText;
-
-    public PlayerList playerList;
-
-    public PreviewCamera previewCamera;
-
-    public Button spawnButton;
-
     public bool isStarted;
 
     public bool gameRunning;
@@ -62,14 +53,11 @@ public class GameManager : NetworkBehaviour
             photonView = gameObject.AddComponent<NetworkView>();
         }
         musicSource = GetComponent<AudioSource>();
-        playerList = FindAnyObjectByType<PlayerList>();
-        previewCamera = FindAnyObjectByType<PreviewCamera>();
 
         if (maxPoint_TMP != null) {
             maxPoint_TMP.text = maxPoints.ToString("0,000");
         }
         if (gameMode == GameMode.Sandbox) {
-            if(!Exists(previewCamera)) previewCamera.enabled = false;
             musicSource.Stop();
             musicSource.enabled = false;
             isStarted = true;
@@ -78,13 +66,12 @@ public class GameManager : NetworkBehaviour
             hostPreJoinAndClientPreJoin[0].SetActive(false);
             hostPreJoinAndClientPreJoin[1].SetActive(true);
             pointsUIElement.SetActive(false);
-            spawnButton.interactable = true;
+            UIRefs.instance.spawnButton.interactable = true;
             for (int i = 0; i < onlySandboxElements.Length; i++) {
                 onlySandboxElements[i].SetActive(true);
             }             
         }
         else if (gameMode != GameMode.Sandbox) {
-            previewCamera.enabled = true;
             isStarted = false;
             musicSource.Play();
             musicSource.enabled = true;
@@ -98,8 +85,7 @@ public class GameManager : NetworkBehaviour
             hostPreJoinAndClientPreJoin[0].SetActive(Network.IsHost);
             hostPreJoinAndClientPreJoin[1].SetActive(!Network.IsHost);
             if (Network.IsHost) {
-                NetworkView view = GetComponent<NetworkView>();
-                view.RequestOwnership();
+                networkView.RequestOwnership();
             }
         }
         else if (gameMode != GameMode.Deathmatch) {
@@ -110,17 +96,16 @@ public class GameManager : NetworkBehaviour
     }
 
     public void StartGame() {
-        NetworkView view = GetComponent<NetworkView>();
         isStarted = true;
-        spawnButton.interactable = true;
-        view.RPC("StartGameRPC", RpcTarget.All);
+        UIRefs.instance.spawnButton.interactable = true;
+        networkView.RPC("StartGameRPC", RpcTarget.All);
     }
 
     [RPC]
     void StartGameRPC() {
         isStarted = true;
         gameRunning = true;
-        spawnButton.interactable = true;
+        UIRefs.instance.spawnButton.interactable = true;
         timer = maxTimer;
     }
 
@@ -128,22 +113,21 @@ public class GameManager : NetworkBehaviour
     void EndGameRPC() {
         isStarted = false;
         gameRunning = false;
-        spawnButton.interactable = false;
+        UIRefs.instance.spawnButton.interactable = false;
         timer = maxTimer;
     }
 
 
     void EndGame() {
         Network.DestroyAll();
-        playerList.highPoints = 0;
+        PlayerList.instance.player = null;
         gameEndEvent.Invoke();
         Cursor.lockState = CursorLockMode.None;
     }
 
     public void ChangeMaxPoints(float value) {
         if (maxPoint_TMP != null) {
-            NetworkView view = GetComponent<NetworkView>();
-            view.RPC("ChangeMaxPointsRPC", RpcTarget.All, value);
+            networkView.RPC("ChangeMaxPointsRPC", RpcTarget.All, value);
         }
     }
 
@@ -155,8 +139,7 @@ public class GameManager : NetworkBehaviour
 
     public void ChangeMaxTimer(float value) {
         if (maxPoint_TMP != null) {
-            NetworkView view = GetComponent<NetworkView>();
-            view.RPC(nameof(ChangeMaxTimerRPC), RpcTarget.All, value);
+            networkView.RPC(nameof(ChangeMaxTimerRPC), RpcTarget.All, value);
         }
     }
 
@@ -172,7 +155,7 @@ public class GameManager : NetworkBehaviour
             writer.Write(maxPoints);
             writer.Write(isStarted);
             writer.Write(gameRunning);
-            writer.Write(spawnButton.interactable);
+            writer.Write(UIRefs.instance.spawnButton.interactable);
             writer.Write(timer);
         }
         base.OnSerialize(writer, initialState);
@@ -182,7 +165,7 @@ public class GameManager : NetworkBehaviour
         maxPoints = reader.Read<float>();
         isStarted = reader.Read<bool>();
         gameRunning = reader.Read<bool>();
-        spawnButton.interactable = reader.Read<bool>();
+        UIRefs.instance.spawnButton.interactable = reader.Read<bool>();
         timer = reader.Read<float>();
         base.OnDeserialize(reader, initialState);
     }
@@ -192,9 +175,9 @@ public class GameManager : NetworkBehaviour
         return @object != null;
     }
     private void Update() {
-        if (Exists(previewCamera))
+        if (PreviewCamera.instance)
         {
-            AudioListener aL = previewCamera.GetComponent<AudioListener>();
+            AudioListener aL = PreviewCamera.instance.GetComponent<AudioListener>();
             bool spawned = NetworkManager.LocalPlayerHasSpawned();
 
             if (Exists(aL))
@@ -217,8 +200,7 @@ public class GameManager : NetworkBehaviour
                 }
             }
             if (Network.IsHost) {
-                NetworkView view = GetComponent<NetworkView>();
-                view.RequestOwnership();
+                networkView.RequestOwnership();
             }
         }
         if(gameMode == GameMode.Deathmatch) {
@@ -231,14 +213,14 @@ public class GameManager : NetworkBehaviour
                     timer = 0;
                 }
             }
-            if ((playerList.highPoints >= maxPoints && gameRunning) || (timer <= 0)) {
-                gameEndAnimator.Play("Splash");
-                gameEndText.text = playerList.Text_playerName.text + " " + "Wins";
+            if ((PlayerList.instance.player.points >= maxPoints && gameRunning) || (timer <= 0)) {
+                UIRefs.instance.gameEndText.GetComponent<Animator>().Play("Splash");
+                UIRefs.instance.gameEndText.text = PlayerList.instance.Text_playerName.text + " " + "Wins";
                 NetworkView view = GetComponent<NetworkView>();
-                view.RPC("EndGameRPC", RpcTarget.All);
+                networkView.RPC("EndGameRPC", RpcTarget.All);
                 Invoke(nameof(EndGame), 3.5f);
             }
-            if (playerList.highPoints >= maxPoints / 1.25f) {
+            if (PlayerList.instance.player.points >= maxPoints / 1.25f) {
                 AudioSource music = GetComponent<AudioSource>();
                 music.pitch = 1.25f;
             }
@@ -250,8 +232,7 @@ public class GameManager : NetworkBehaviour
             hostPreJoinAndClientPreJoin[0].SetActive(Network.IsHost);
             hostPreJoinAndClientPreJoin[1].SetActive(!Network.IsHost);
             if (Network.IsHost) {
-                NetworkView view = GetComponent<NetworkView>();
-                view.RequestOwnership();
+                networkView.RequestOwnership();
             }
         }
         Debug.ClearDeveloperConsole();

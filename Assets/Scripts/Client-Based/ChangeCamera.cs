@@ -1,18 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class ChangeCamera : MonoBehaviour
+public class ChangeCamera : MonoBehaviourNetwork
 {
     [SerializeField] private GameObject fpsCamera;
     [SerializeField] private GameObject tpsCamera;
     bool thirdPerson;
-    public NetworkView view;
 
     public InputActionProperty changeCameraInput;
 
     private void Update() {
-        if(!view.IsMine) return;
+        if(!networkView.IsMine) return;
         fpsCamera.SetActive(!thirdPerson);
         tpsCamera.SetActive(thirdPerson);
         tpsCamera.transform.position = fpsCamera.transform.position;

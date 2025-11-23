@@ -1,21 +1,19 @@
 using MindlessMods;
 using Mirror;
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(NetworkTransformUnreliable))]
-public class Grabbable : MonoBehaviour
+public class Grabbable : MonoBehaviourNetwork
 {
     [SerializeField]
     public bool isStatic;
     public bool getPhotonViewAutomatically = true;
-    public NetworkView view;
     public NetworkTransformUnreliable transformView;
 
     private void Start() {
         if(getPhotonViewAutomatically){
-            view = GetComponentInParent<NetworkView>();
             transformView = GetComponent<NetworkTransformUnreliable>();
         }     
         transformView.syncPosition = true;

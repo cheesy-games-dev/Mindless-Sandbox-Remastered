@@ -1,29 +1,29 @@
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class PickUpScript : MonoBehaviour
-{
-    public Transform pickUpTransform;
-    public float rotateSpeed;
-    public string colliderTag;
-    public float[] amounts;
+namespace Game {
+    public class PickUpScript : MonoBehaviour {
+        public Transform pickUpTransform;
+        public float rotateSpeed;
+        public string colliderTag;
+        public float[] amounts;
 
-    private float rotateFloatValue = 0;
-    private Vector3 rotateVectorValue = Vector3.zero;
+        private float rotateFloatValue = 0;
+        private Vector3 rotateVectorValue = Vector3.zero;
 
-    private void Update()
-    {
-        rotateFloatValue += rotateSpeed * Time.deltaTime;
-        rotateVectorValue = new Vector3(0, rotateFloatValue, 0);
-        pickUpTransform.eulerAngles = rotateVectorValue;
-    }
+        private void Update() {
+            rotateFloatValue += rotateSpeed * Time.deltaTime;
+            rotateVectorValue = new Vector3(0, rotateFloatValue, 0);
+            pickUpTransform.eulerAngles = rotateVectorValue;
+        }
 
-    private void OnTriggerEnter(Collider other) {
-        if(other.tag == colliderTag) {
-            if (colliderTag == "Player") {
-                other.GetComponent<WeaponTarget>().TakeDamage(amounts[0]);
+        private void OnTriggerEnter(Collider other) {
+            if (other.tag == colliderTag) {
+                if (colliderTag == "Player") {
+                    other.GetComponent<WeaponTarget>().TakeDamage(amounts[0]);
+                }
+                Network.Destroy(this.gameObject);
             }
-            Network.Destroy(this.gameObject);
         }
     }
 }

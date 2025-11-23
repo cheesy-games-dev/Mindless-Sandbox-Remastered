@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 public class ToggleLight : MonoBehaviour
 {

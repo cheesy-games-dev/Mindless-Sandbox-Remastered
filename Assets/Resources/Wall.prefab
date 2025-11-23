@@ -49,7 +49,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1957575990464105385}
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &1957575990464105386
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -155,9 +155,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   isStatic: 1
   getPhotonViewAutomatically: 1
-  view: {fileID: 0}
   transformView: {fileID: 0}
 --- !u!208 &319946391075613513
 NavMeshObstacle:
@@ -265,5 +267,4 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
-  allowClientAuthorityOverride: 1
   behavioursToBeScanned: []

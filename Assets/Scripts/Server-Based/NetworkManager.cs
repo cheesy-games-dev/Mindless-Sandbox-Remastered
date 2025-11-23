@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 public class NetworkManager : MonoBehaviour
 {

@@ -1,6 +1,6 @@
 using UnityEngine;
 using TMPro;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 public class SpawnObject : MonoBehaviour
 {

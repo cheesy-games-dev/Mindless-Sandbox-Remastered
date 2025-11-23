@@ -1,14 +1,13 @@
 using System.Collections;
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviourNetwork
 {
     Enemy enemy;
     public GameObject thisGuysRig;
     public Object[] objects;
     public Transform[] hands;
-    public NetworkView view;
     private void Awake() {
         GetRagdollBits();
         RagdollModeOff();    
@@ -19,7 +18,7 @@ public class Enemy : MonoBehaviour
     }
 
     public void Die() {
-        view.RPC("DieRPC", RpcTarget.All);
+        networkView.RPC("DieRPC", RpcTarget.All);
     }
 
     [RPC]
@@ -34,7 +33,7 @@ public class Enemy : MonoBehaviour
 
     IEnumerator DieDestroy() {
         yield return new WaitForSeconds(5);
-        Network.Destroy(view.gameObject);
+        Network.Destroy(networkView.gameObject);
     }
     Collider[] RagdollColiders;
     Rigidbody[] LimbsRigitbodies;

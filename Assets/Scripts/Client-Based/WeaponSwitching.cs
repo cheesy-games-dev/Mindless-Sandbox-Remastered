@@ -1,13 +1,12 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class WeaponSwitching : MonoBehaviour
+public class WeaponSwitching : MonoBehaviourNetwork
 {
     public int selectedWeapon = 0;
     public InputActionProperty switchInput;
-    public NetworkView view;
     public Pause pause;
     public SpawnMenu spawnMenu;
     public Transform weaponsPivot;
@@ -30,7 +29,7 @@ public class WeaponSwitching : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!view.IsMine || pause.isPaused || (spawnMenu != null && spawnMenu.isMenuOpened)) return;
+        if (!networkView.IsMine || Pause.IsPaused) return;
         float switchValue = switchInput.action.ReadValue<float>();
         if(switchValue >= 0.5f && switchInput.action.WasPerformedThisFrame()) {
             if (!canSwitch) return;
@@ -106,7 +105,7 @@ public class WeaponSwitching : MonoBehaviour
     void SelectWeapon() {
         canSwitch = false;
         Invoke(nameof(ResetCooldown), delay);
-        view.RPC("SelectWeapon", RpcTarget.All, selectedWeapon);
+        networkView.RPC("SelectWeapon", RpcTarget.All, selectedWeapon);
         int i = 0;
         foreach (Transform weapon in weaponsPivot) {
             if (i == selectedWeapon) {

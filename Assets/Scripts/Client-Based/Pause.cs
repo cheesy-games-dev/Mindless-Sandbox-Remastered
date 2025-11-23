@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 public class Pause : MonoBehaviour
 {
+    public static bool IsPaused;
     [SerializeField] private GameObject menu;
     [SerializeField] private Button backToGameBtn;
-    [SerializeField] public bool isPaused;
     [SerializeField] private InputActionProperty pauseInput;
     [SerializeField] private EventSystem eventSystem;
 
@@ -18,13 +18,13 @@ public class Pause : MonoBehaviour
             ToggleMenu(true);
         });
         menu.SetActive(false);
-        isPaused = false;
+        IsPaused = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        menu.SetActive(isPaused);
+        menu.SetActive(IsPaused);
         if(pauseInput.action.WasPressedThisFrame()) {
             ToggleMenu(false);
         }
@@ -32,12 +32,12 @@ public class Pause : MonoBehaviour
 
     public void ToggleMenu(bool backToGame) {
         if(backToGame) {
-            isPaused = false;
+            IsPaused = false;
         }
         else {
-            isPaused = !isPaused;
+            IsPaused = !IsPaused;
         }
-        if (isPaused) {
+        if (IsPaused) {
             eventSystem.SetSelectedGameObject(backToGameBtn.gameObject);
             Cursor.lockState = CursorLockMode.None;
         }

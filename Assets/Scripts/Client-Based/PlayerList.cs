@@ -1,28 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class PlayerList : MonoBehaviour
-{
-    public float highPoints;
-
-    public TMP_Text Text_playerName;
-    public TMP_Text Text_playerPoints;
-    public TMP_Text Text_playerDeaths;
-
-    void Update()
-    {
-        foreach(NetworkPlayer player in FindObjectsOfType<NetworkPlayer>()) {
-            if(player.points > highPoints) {
-                highPoints = player.points;
-            }
-
-            if(player.points >= highPoints) {
-                Text_playerName.text = player.view.Owner.address;
-                Text_playerPoints.text = player.points.ToString();
-                Text_playerDeaths.text = player.deathCounter.ToString();
-            }
+namespace Game {
+    public class PlayerList : MonoBehaviour {
+        public static PlayerList instance;
+        public TMP_Text Text_playerName;
+        public TMP_Text Text_playerPoints;
+        public TMP_Text Text_playerDeaths;
+        public NetworkPlayer player;
+        private void Start() {
+            instance= this;
+        }
+        void Update() {
+            player = NetworkPlayer.Players.Values.ToList().Find(x => x.points >= player.points);
+            Text_playerName.text = player.networkView.Owner.address;
+            Text_playerPoints.text = player.points.ToString();
+            Text_playerDeaths.text = player.deathCounter.ToString();
         }
     }
 }

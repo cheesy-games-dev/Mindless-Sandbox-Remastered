@@ -1,12 +1,11 @@
 using Mirror;
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class Car : NetworkBehaviour
+public class Car : MonoBehaviourNetwork
 {
     public Transform seat;
     [SyncVar] public bool isSeated;
-    public NetworkView view;
     //[SerializeField] private Transform carCameraPosition;
     public float horizontal, vertical;
     public GameObject[] enableGameObjectWhenSeated;
@@ -31,7 +30,6 @@ public class Car : NetworkBehaviour
     private void Start() {
         isSeated = false;
         engineSound.enabled = false;
-        view = GetComponentInParent<NetworkView>();
         rb = GetComponent<Rigidbody>();
         engineSound = GetComponent<AudioSource>();
         transform.rotation = Quaternion.Euler(0 , transform.rotation.eulerAngles.y, 0);
@@ -51,7 +49,7 @@ public class Car : NetworkBehaviour
         {
             gameObject.SetActive(isSeated);
         }
-        if (!view.IsMine)
+        if (!networkView.IsMine)
         {
             return;
         }

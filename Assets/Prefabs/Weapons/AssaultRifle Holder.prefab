@@ -246,7 +246,6 @@ GameObject:
   - component: {fileID: 3536184099197560081}
   - component: {fileID: 3935691457351749373}
   - component: {fileID: 7878642502320473247}
-  - component: {fileID: 4069196928198082195}
   m_Layer: 0
   m_Name: AssaultRifle
   m_TagString: Untagged
@@ -304,9 +303,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4412372088613143654}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 064370a83d68ef34ba6761a444b0d821, type: 3}
+  m_Script: {fileID: 11500000, guid: 00a7d2bf623f8a14b85a6081361ba7e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   holderAnimator: {fileID: 0}
   shootInput:
     m_UseReference: 1
@@ -314,59 +316,68 @@ MonoBehaviour:
       m_Name: Shoot Input
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: d7c957c9-43a1-4628-94f6-1d98973794e4
+      m_Id: e7bd8e48-34da-4286-b4b4-beb5bf222b5f
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 636311796354552635, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
   aimInput:
-    m_UseReference: 0
+    m_UseReference: 1
     m_Action:
       m_Name: Aim Input
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: 22c9d608-476a-4c0e-96c2-286002f2214e
+      m_Id: ce61d1d3-89c6-4bb7-ae7d-76af6d622874
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_Reference: {fileID: 0}
+    m_Reference: {fileID: 5945210674119568959, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
   reloadInput:
     m_UseReference: 1
     m_Action:
-      m_Name: 
+      m_Name: Reload Input
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: 2a3069ae-1e0a-4e3f-bae5-6cbb0889ade9
+      m_Id: 00bd7f19-1ea9-4847-ba5c-91947e3bfa63
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -9144943221082601901, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
-  damage: 5
-  range: 100
-  impactForce: 30
-  fireRate: 7
-  bulletSpreadAmount: 0.045
+  damage: 10
+  tempDamage: 0
+  fireRate: 15
+  bulletSpreadAmount: 0.015
+  tempSpread: 0
   bulletsShot: 1
   playerCamera: {fileID: 0}
-  muzzleFlash: {fileID: 1743301284569550, guid: ad2ab49d0a2a17148bd51c93d977bdbc, type: 3}
-  impactEffect: {fileID: 1743301284569550, guid: e36ee662c26f30149900dded9f2c7086, type: 3}
-  bulletSpawn: {fileID: 6764421690513066384}
-  view: {fileID: 0}
+  muzzleFlash: {fileID: 0}
+  impactEffect: {fileID: 0}
+  bulletSpawn: {fileID: 0}
   target: {fileID: 0}
-  myWeaponHolder: {fileID: 7985684237217284468}
+  myWeaponHolder: {fileID: 0}
+  auto: 1
+  aiming: 0
+  tempfov: 0
+  animator: {fileID: 0}
   fovMultiplier: 1.5
   spreadDivision: 2
   SetInsteadOfDivide: 0
   animationSpeed: 1
-  pause: {fileID: 0}
-  spawnMenu: {fileID: 0}
+  nextTimeToFire: 0
   parentMuzzleFlash: 1
-  soundOnImpact: 1
-  maxAmmo: 30
-  reloadTime: 3
+  soundOnImpact: 0
+  impactAudioSource: {fileID: 0}
+  scoreAnimator: {fileID: 0}
+  scoreText: {fileID: 0}
+  ammoText: {fileID: 0}
+  impactForce: 30
+  maxAmmo: 15
+  currentAmmo: 0
+  reloadTime: 1
+  range: 100
 --- !u!82 &7878642502320473247
 AudioSource:
   m_ObjectHideFlags: 0
@@ -377,7 +388,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 6673405502460083346, guid: db0ab4b14a4240d47a2280ca7c0d15cd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: d544dfd1496f9ef44bf70ae7f58b20be, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d544dfd1496f9ef44bf70ae7f58b20be, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -464,27 +475,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &4069196928198082195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4412372088613143654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShowLayerWeightsInspector: 1
-  ShowParameterInspector: 1
-  m_SynchronizeParameters:
-  - Type: 9
-    SynchronizeType: 1
-    Name: Shoot
-  m_SynchronizeLayers:
-  - SynchronizeType: 0
-    LayerIndex: 0
 --- !u!1 &6628245684204487699
 GameObject:
   m_ObjectHideFlags: 0

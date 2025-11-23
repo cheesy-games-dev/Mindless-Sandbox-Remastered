@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 
 public class SpawnMenu : MonoBehaviour
 {
+    public static SpawnMenu instance;
     [SerializeField]
     GameObject spawnMenu;
 
@@ -18,22 +19,14 @@ public class SpawnMenu : MonoBehaviour
     [SerializeField]
     GameObject objectStarterButton;
 
-    [SerializeField]
-    Pause pause; 
-
     public bool isMenuOpened;
 
     private void Awake() {
-        pause = GetComponent<Pause>();
         isMenuOpened = false;
         spawnMenu.SetActive(false);
     }
     void Update()
     {
-        if (pause.isPaused) {
-            isMenuOpened = false;
-            return;
-        }
         spawnMenu.SetActive(isMenuOpened);
         if (spawnMenuInput.action.WasPressedThisFrame()) {
             isMenuOpened = !isMenuOpened;
@@ -44,9 +37,6 @@ public class SpawnMenu : MonoBehaviour
             else {
                 Cursor.lockState = CursorLockMode.Locked;
             }
-        }
-        if (pause.isPaused) {
-            isMenuOpened = false;
         }
         if(eventSystem == null) {
             eventSystem = FindAnyObjectByType<EventSystem>();

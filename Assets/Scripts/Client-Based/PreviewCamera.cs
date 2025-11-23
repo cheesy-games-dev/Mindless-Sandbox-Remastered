@@ -4,12 +4,14 @@ using UnityEngine;
 
 public class PreviewCamera : MonoBehaviour
 {
+    public static PreviewCamera instance;
     [SerializeField] float speed = 1;
     [SerializeField] Transform[] spawnPoints;
     int selectedSpawnPoint = 0;
     bool canTeleport = true;
 
     private void Awake() {
+        instance = this;
         Teleport();
     }
 

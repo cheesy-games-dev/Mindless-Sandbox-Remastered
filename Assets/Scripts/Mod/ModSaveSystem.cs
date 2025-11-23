@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
 namespace MindlessMods {
     public class ModSaveSystem : MonoBehaviour {

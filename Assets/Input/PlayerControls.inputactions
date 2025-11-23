@@ -54,7 +54,7 @@
                     "name": "Aim",
                     "type": "Button",
                     "id": "0a265906-1d56-41d9-a309-a17808ffec2e",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -96,7 +96,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Special",
+                    "name": "Reload",
                     "type": "Button",
                     "id": "fcd37451-208e-4794-b5d5-2b584e033b2e",
                     "expectedControlType": "",
@@ -523,7 +523,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
-                    "action": "Special",
+                    "action": "Reload",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -534,7 +534,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Special",
+                    "action": "Reload",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

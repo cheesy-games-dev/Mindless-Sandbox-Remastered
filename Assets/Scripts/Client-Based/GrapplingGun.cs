@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class GrapplingGun : MonoBehaviour {
+public class GrapplingGun : MonoBehaviourNetwork {
 
     private LineRenderer lr;
     private Vector3 grapplePoint;
@@ -11,14 +11,9 @@ public class GrapplingGun : MonoBehaviour {
     private float maxDistance = 100f;
     private SpringJoint joint;
     public InputActionProperty shootInput;
-    public NetworkView view;
-    public Pause pause;
-    public SpawnMenu spawnMenu;
 
     void Awake() {
         lr = GetComponent<LineRenderer>();
-        pause = GameObject.FindGameObjectWithTag("Canvas").GetComponent<Pause>();
-        spawnMenu = GameObject.FindGameObjectWithTag("Canvas").GetComponent<SpawnMenu>();
     }
     private void OnDisable() {
         StopGrapple();
@@ -30,7 +25,7 @@ public class GrapplingGun : MonoBehaviour {
     }
 
     void Update() {
-        if (!view.IsMine || pause.isPaused || spawnMenu.isMenuOpened) {
+        if (!networkView.IsMine || Pause.IsPaused) {
             StopGrapple();
             return;     
         }

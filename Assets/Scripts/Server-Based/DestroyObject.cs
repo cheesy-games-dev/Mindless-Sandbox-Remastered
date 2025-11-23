@@ -1,18 +1,16 @@
 using UnityEngine;
-using WrappedNetworking;
+using UnityEngine.Networking;
 
-public class DestroyObject : MonoBehaviour
+public class DestroyObject : MonoBehaviourNetwork
 {
     [SerializeField] float timeUntilDeletion = 0;
-    NetworkView view;
 
     void Start()
     {
-        view = GetComponent<NetworkView>();
         Invoke(nameof(DeleteObject), timeUntilDeletion);
     }
 
     void DeleteObject() {
-        Network.Destroy(view.gameObject);
+        Network.Destroy(networkView.gameObject);
     }
 }
