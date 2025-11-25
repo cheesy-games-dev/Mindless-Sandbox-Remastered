@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Networking;
 
-public class ShowPlayerModel : MonoBehaviour {
+public class ShowPlayerModel : MonoBehaviourNetwork {
 
     [SerializeField] private Camera fpsCamera;
     [SerializeField] private Camera tpsCamera;
@@ -10,10 +10,11 @@ public class ShowPlayerModel : MonoBehaviour {
     [SerializeField] private GameObject[] models;
     [SerializeField] private GameObject[] hideModels;
     [SerializeField] private GameObject[] overlays;
-    public NetworkView view;
+
+    public override bool AllowClientAuthorityOverride => false;
 
     private void Update() {
-        if (view.IsMine) {
+        if (IsMine) {
             for (int i = 0; i < models.Length; i++) {
                 models[i].gameObject.layer = 6;
             }

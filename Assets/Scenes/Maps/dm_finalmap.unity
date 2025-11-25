@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -42,8 +42,8 @@ RenderSettings:
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -66,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -205,6 +202,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -570,10 +570,7 @@ MonoBehaviour:
   isDeadlyToPlayers: 1
   damage: 25
   TriggereTag: Player
-  TriggerEnterEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  TriggerExitEvent:
+  UnityEvent:
     m_PersistentCalls:
       m_Calls: []
   fireRate: 1
@@ -692,6 +689,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -797,6 +797,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -838,6 +841,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 2165814180
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (19)
@@ -904,6 +911,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 3039354523
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (17)
@@ -1034,6 +1045,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1117,6 +1131,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1213,6 +1230,7 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 1
+  m_ScrollDeltaPerTick: 6
 --- !u!114 &277779360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1316,6 +1334,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 2059880851
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (20)
@@ -1394,6 +1416,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 565402486
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (18)
@@ -1508,10 +1534,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a7da1cf0a04f9b42b1d9577f6cd549b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highPoints: 0
   Text_playerName: {fileID: 862725635}
   Text_playerPoints: {fileID: 417094832}
   Text_playerDeaths: {fileID: 982441725}
+  player: {fileID: 0}
 --- !u!114 &417094832 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3741253006639835717, guid: e4ba1f15d6eee194eb3c107dd119a663, type: 3}
@@ -1595,6 +1621,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1701,6 +1730,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1796,6 +1828,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1837,6 +1872,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 594246900
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (21)
@@ -1915,6 +1954,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 2935687068
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (9)
@@ -1981,6 +2024,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 758210140
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (4)
@@ -2051,17 +2098,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5878297897128702014, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
   m_PrefabInstance: {fileID: 569821275}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &573339096 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8437452472587957401, guid: e4ba1f15d6eee194eb3c107dd119a663, type: 3}
-  m_PrefabInstance: {fileID: 5085460775699019344}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &617353153
 GameObject:
   m_ObjectHideFlags: 0
@@ -2134,6 +2170,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2241,10 +2280,7 @@ MonoBehaviour:
   isDeadlyToPlayers: 1
   damage: 100
   TriggereTag: Player
-  TriggerEnterEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  TriggerExitEvent:
+  UnityEvent:
     m_PersistentCalls:
       m_Calls: []
   fireRate: 2.5
@@ -2256,11 +2292,6 @@ GameObject:
 --- !u!1 &701875546 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7049291148710890945, guid: e4ba1f15d6eee194eb3c107dd119a663, type: 3}
-  m_PrefabInstance: {fileID: 5085460775699019344}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &702291260 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 3369842973917220941, guid: e4ba1f15d6eee194eb3c107dd119a663, type: 3}
   m_PrefabInstance: {fileID: 5085460775699019344}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &705507993
@@ -2288,9 +2319,8 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 11
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1.25
   m_Range: 10
@@ -2340,8 +2370,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 1e-45, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &705507995
 Transform:
   m_ObjectHideFlags: 0
@@ -2365,6 +2399,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 116656431
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (7)
@@ -2559,6 +2597,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2739,6 +2780,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2866,6 +2910,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2982,6 +3029,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3066,6 +3116,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 1939116168
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (14)
@@ -3175,6 +3229,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 1158858342
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (10)
@@ -3402,6 +3460,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3442,8 +3503,7 @@ LightingSettings:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 
-  serializedVersion: 6
-  m_GIWorkflowMode: 1
+  serializedVersion: 9
   m_EnableBakedLightmaps: 1
   m_EnableRealtimeLightmaps: 0
   m_RealtimeEnvironmentLighting: 1
@@ -3453,6 +3513,8 @@ LightingSettings:
   m_UsingShadowmask: 1
   m_BakeBackend: 1
   m_LightmapMaxSize: 1024
+  m_LightmapSizeFixed: 0
+  m_UseMipmapLimits: 1
   m_BakeResolution: 40
   m_Padding: 2
   m_LightmapCompression: 3
@@ -3466,13 +3528,11 @@ LightingSettings:
   m_FilterMode: 1
   m_LightmapParameters: {fileID: 15204, guid: 0000000000000000f000000000000000, type: 0}
   m_ExportTrainingData: 0
+  m_EnableWorkerProcessBaking: 1
   m_TrainingDataDestination: TrainingData
   m_RealtimeResolution: 2
   m_ForceWhiteAlbedo: 0
   m_ForceUpdates: 0
-  m_FinalGather: 0
-  m_FinalGatherRayCount: 256
-  m_FinalGatherFiltering: 1
   m_PVRCulling: 1
   m_PVRSampling: 1
   m_PVRDirectSampleCount: 32
@@ -3496,8 +3556,6 @@ LightingSettings:
   m_PVRFilteringAtrousPositionSigmaDirect: 0.5
   m_PVRFilteringAtrousPositionSigmaIndirect: 2
   m_PVRFilteringAtrousPositionSigmaAO: 1
-  m_PVRTiledBaking: 0
-  m_NumRaysToShootPerTexel: -1
   m_RespectSceneVisibilityWhenBakingGI: 0
 --- !u!1 &1349959244
 GameObject:
@@ -3571,6 +3629,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3612,6 +3673,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 965946427
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (16)
@@ -3690,6 +3755,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 4265059011
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (5)
@@ -3768,6 +3837,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 15124272
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate
@@ -3921,6 +3994,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 172088548
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (13)
@@ -4189,6 +4266,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4294,6 +4374,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4335,6 +4418,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 3231669693
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (2)
@@ -4413,6 +4500,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 4112141638
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (6)
@@ -4660,8 +4751,8 @@ Mesh:
   m_CookingOptions: 30
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
-  m_MeshMetrics[0]: 1
-  m_MeshMetrics[1]: 1
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
   m_MeshOptimizationFlags: 1
   m_StreamData:
     serializedVersion: 2
@@ -4676,6 +4767,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 1503996720
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (3)
@@ -4739,17 +4834,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2458170453407998228, guid: e4ba1f15d6eee194eb3c107dd119a663, type: 3}
   m_PrefabInstance: {fileID: 5085460775699019344}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1725550475 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8065821697548776782, guid: e4ba1f15d6eee194eb3c107dd119a663, type: 3}
-  m_PrefabInstance: {fileID: 5085460775699019344}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1725550473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1735967870
 GameObject:
   m_ObjectHideFlags: 0
@@ -4859,6 +4943,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4900,6 +4987,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 3016146909
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (11)
@@ -5025,6 +5116,7 @@ MonoBehaviour:
   defaultSpawnPoint: {fileID: 0}
   spawnPoints: []
   currentRoomCode: 
+  hasSpawned: 0
 --- !u!114 &1797237913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5037,6 +5129,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f105ef34eb09449a9248e642033561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   maxPoints: 1500
   maxPoint_TMP: {fileID: 741220177}
   gameMode: 1
@@ -5119,11 +5214,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  gameEndAnimator: {fileID: 702291260}
-  gameEndText: {fileID: 573339096}
-  playerList: {fileID: 338506391}
-  previewCamera: {fileID: 1451665399}
-  spawnButton: {fileID: 1725550475}
   isStarted: 0
   gameRunning: 0
   maxTimer: 120
@@ -5140,17 +5230,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 1
-  observableSearch: 2
-  ObservedComponents:
-  - {fileID: 1797237913}
-  sceneViewId: 1
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
 --- !u!82 &1797237915
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5161,7 +5240,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5155966555492121788, guid: db0ab4b14a4240d47a2280ca7c0d15cd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 226c9cc86d20c58489f27c8ca81f52ac, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 226c9cc86d20c58489f27c8ca81f52ac, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -5319,6 +5399,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5404,6 +5487,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 1279607993
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (8)
@@ -5546,6 +5633,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5587,6 +5677,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 4224004581
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (1)
@@ -5665,6 +5759,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 3272479261
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (15)
@@ -5731,6 +5829,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434795814}
     m_Modifications:
+    - target: {fileID: 5725664063715706, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
+      propertyPath: sceneId
+      value: 1313206516
+      objectReference: {fileID: 0}
     - target: {fileID: 5060269952937970763, guid: efa661085e5f9cb43b51543024b19c12, type: 3}
       propertyPath: m_Name
       value: Crate (12)

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public class Bullet : MonoBehaviour
 {
@@ -8,11 +9,11 @@ public class Bullet : MonoBehaviour
 
     public void SetDamage(float amount) {
         damage = amount;
-        NetworkManager.Destroy(gameObject, 2.5f);
+        Network.Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.tag == "IgnoreBullet") return;
-        NetworkManager.Destroy(gameObject);
+        Network.Destroy(gameObject);
     }
 }

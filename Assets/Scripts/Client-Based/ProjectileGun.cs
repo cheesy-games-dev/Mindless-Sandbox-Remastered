@@ -3,10 +3,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
+using Mirror;
 namespace Game {
     public class ProjectileGun : Gun {
         public float forwardForce = 20, verticalForce = 0;
-        public NetworkView projectileObject;
+        public NetworkIdentity projectileObject;
 
         public override void Shoot() {
             if (animator != null) {
@@ -24,12 +25,12 @@ namespace Game {
             currentAmmo--;
             for (int x = 0; x < bulletsShot; x++) {
                 GameObject projectile = Network.Instantiate(projectileObject.name, bulletSpawn.position, bulletSpawn.rotation);
-                projectile.GetComponent<NetworkView>().RequestOwnership();
+                projectile.BroadcastMessage("RequestOwnership");
                 projectile.GetComponent<Rigidbody>().AddForce(bulletSpawn.forward * forwardForce, ForceMode.Impulse);
                 projectile.GetComponent<Rigidbody>().AddForce(Vector3.up * verticalForce, ForceMode.Impulse);
             }
 
-            networkView.GetComponent<Rigidbody>().AddForce(-target.forward * impactForce * 1.5f);
+            netIdentity.GetComponent<Rigidbody>().AddForce(-target.forward * impactForce * 1.5f);
         }
     }
 }

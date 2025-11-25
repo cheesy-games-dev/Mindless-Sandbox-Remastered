@@ -18,7 +18,7 @@ public class Enemy : MonoBehaviourNetwork
     }
 
     public void Die() {
-        networkView.RPC("DieRPC", RpcTarget.All);
+        RPC("DieRPC", RpcTarget.All);
     }
 
     [RPC]
@@ -33,11 +33,12 @@ public class Enemy : MonoBehaviourNetwork
 
     IEnumerator DieDestroy() {
         yield return new WaitForSeconds(5);
-        Network.Destroy(networkView.gameObject);
+        Network.Destroy(gameObject);
     }
     Collider[] RagdollColiders;
     Rigidbody[] LimbsRigitbodies;
 
+    public override bool AllowClientAuthorityOverride => true;
 
     void GetRagdollBits() {
         RagdollColiders = thisGuysRig.GetComponentsInChildren<Collider>();

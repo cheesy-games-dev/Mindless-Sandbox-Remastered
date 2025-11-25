@@ -32,11 +32,11 @@ namespace Game {
             target = GetComponent<WeaponTarget>();
             gameManager = FindAnyObjectByType<GameManager>();
             Debug.Log(this.name + " " + "Player Count" + " " + NetworkServer.connections.Count);
-            playerId = networkView.Owner.connectionId;
+            playerId = Owner.connectionId;
         }
 
         private void Update() {
-            if (networkView.IsMine) {
+            if (IsMine) {
                 LocalPlayer = this;
                 UIRefs.instance.NameText.text = Network.NickName;
                 UIRefs.instance.PointText.text = Mathf.RoundToInt(points).ToString();
@@ -44,7 +44,7 @@ namespace Game {
             }
             if (target.health > 0) {
                 if (!weaponPivot.parent.gameObject.activeSelf) {
-                    networkView.RPC("ActivateWeaponHolder", RpcTarget.All);
+                    RPC("ActivateWeaponHolder", RpcTarget.All);
                 }
             }
             if (gameManager.gameMode == GameManager.GameMode.Sandbox) {
@@ -67,7 +67,7 @@ namespace Game {
         void SelectWeapon(int selectedWeapon) {
             int i = 0;
             weaponPivot.parent.gameObject.SetActive(true);
-            networkView.RPC("ActivateWeaponHolder", RpcTarget.All);
+            RPC("ActivateWeaponHolder", RpcTarget.All);
             foreach (Transform weapon in weaponPivot) {
                 if (i == selectedWeapon) {
                     weapon.gameObject.SetActive(true);

@@ -11,6 +11,6 @@ public class DestroyObject : MonoBehaviourNetwork
     }
 
     void DeleteObject() {
-        Network.Destroy(networkView.gameObject);
+        Network.Destroy(gameObject);
     }
 }

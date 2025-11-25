@@ -2,9 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 
-public class UsernameScript : MonoBehaviour {
-    [SerializeField]
-    NetworkView view;
+public class UsernameScript : MonoBehaviourNetwork {
     [SerializeField]
     TMP_Text usernameTMP;
 
@@ -24,17 +22,16 @@ public class UsernameScript : MonoBehaviour {
     private bool canSendUsername = true;
 
     private void Start() {
-        view = GetComponent<NetworkView>();
-        if (!view.IsMine) return;       
+        if (!IsMine) return;       
         Network.NickName = PlayerPrefs.GetString("username") + Random.Range(0, 9999);
-        view.Owner.authenticationData = PlayerPrefs.GetString("username");
+        Owner.authenticationData = PlayerPrefs.GetString("username");
     }
 
     private void Update()
     {
         if (canSendUsername) {
             canSendUsername = false;
-            view.RPC("Username", RpcTarget.All);
+            RPC("Username", RpcTarget.All);
             Invoke(nameof(ResetUsernameDelay), 5f);
         }
         if (usernameTMP == null) return;
@@ -44,7 +41,7 @@ public class UsernameScript : MonoBehaviour {
         if (cameraPos != null) {
             usernameTMP.gameObject.transform.parent.LookAt(cameraPos.parent);
         }
-        if (view.IsMine && usernameTMP.transform.parent.gameObject != null) {        
+        if (IsMine && usernameTMP.transform.parent.gameObject != null) {        
             Destroy(usernameTMP.transform.parent.gameObject);
             usernameTMP = null;
         }

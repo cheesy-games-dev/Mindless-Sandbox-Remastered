@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 
-public class ChatItem : MonoBehaviour
+public class ChatItem : MonoBehaviourNetwork
 {
     public TMP_Text messenger_TMP;
     public TMP_Text message_TMP;

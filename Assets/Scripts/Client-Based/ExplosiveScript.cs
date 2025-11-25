@@ -17,18 +17,18 @@ namespace Game {
         bool hasExploded = false;
         // Start is called before the first frame update
         private void Start() {
-            if (!networkView.IsMine)
+            if (!IsMine)
                 return;
             countdown = delay;
         }
 
         // Update is called once per frame
         private void Update() {
-            if (!networkView.IsMine || !detonate)
+            if (!IsMine || !detonate)
                 return;
             countdown -= Time.deltaTime;
             if (countdown <= 0f && !hasExploded) {
-                networkView.RPC(nameof(Explode), RpcTarget.All);
+                RPC(nameof(Explode), RpcTarget.All);
                 hasExploded = true;
             }
         }

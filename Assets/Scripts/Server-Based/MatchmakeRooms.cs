@@ -7,7 +7,6 @@ using UnityEngine.Networking;
 public class MatchmakeRooms : MonoBehaviour {
 
     public bool offlineMode = false;
-    public string selectedMap;
     public string map;
 
     public void OnDisable() {
@@ -16,7 +15,7 @@ public class MatchmakeRooms : MonoBehaviour {
     }
 
     public void updateMap(string map) {
-        selectedMap = map;
+        this.map = map;
     }
 
     public void MatchmakeRoom() {

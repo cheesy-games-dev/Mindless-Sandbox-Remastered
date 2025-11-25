@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.Networking;
+using Mirror;
 
 public class SpawnObject : MonoBehaviour
 {
@@ -64,13 +65,13 @@ public class SpawnObject : MonoBehaviour
         float scaleZ = scaleZParsed;
         gO.transform.localScale = new Vector3(gO.transform.localScale.x * scaleX, gO.transform.localScale.y * scaleY, gO.transform.localScale.z * scaleZ);       
         gO.transform.SetParent(objectTransform);
-        gO.GetComponent<NetworkView>().RequestOwnership();
+        gO.GetComponentInParent<MonoBehaviourNetwork>().RequestOwnership();
     }
 
     public void DeleteGameObjects() {
         int i = 0;
         foreach (Transform objectGameObject in objectTransform) {
-            Network.Destroy(objectGameObject.GetComponent<NetworkView>());
+            Network.Destroy(objectGameObject.GetComponent<NetworkIdentity>());
             i++;
         }
     }

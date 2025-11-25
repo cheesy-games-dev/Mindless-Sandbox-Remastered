@@ -3,8 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 namespace Game {
-    public class NoclipMode : NetworkBehaviour {
-        public NetworkView view;
+    public class NoclipMode : MonoBehaviourNetwork {
         [SyncVar] private bool noclip = false;
 
         public InputActionProperty moveInput;
@@ -32,10 +31,10 @@ namespace Game {
             if (!GameManager.SelectedGameMode().Equals(GameManager.GameMode.Sandbox))
                 return;
             GetComponent<PlayerMovement>().canMove = !noclip;
-            if (noclipButton.action.WasPressedThisFrame() && view.IsMine) {
+            if (noclipButton.action.WasPressedThisFrame() && IsMine) {
                 noclip = !noclip;
             }
-            if (view.IsMine.Equals(false)) {
+            if (IsMine.Equals(false)) {
                 canExecuteInFixedUpdate = false;
                 return;
             }

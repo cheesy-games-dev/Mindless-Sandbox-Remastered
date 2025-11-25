@@ -8087,7 +8087,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   offlineMode: 0
-  selectedMap: 
   map: 
 --- !u!1 &563890751
 GameObject:
@@ -9245,7 +9244,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   offlineMode: 1
-  selectedMap: 
   map: 
 --- !u!1 &683278185
 GameObject:
@@ -27916,7 +27914,7 @@ MonoBehaviour:
   disconnectInactiveConnections: 0
   disconnectInactiveTimeout: 60
   authenticator: {fileID: 0}
-  playerPrefab: {fileID: 0}
+  playerPrefab: {fileID: 7428164339133724038, guid: cbea8b6fe9bdc214fbba048411a4070b, type: 3}
   autoCreatePlayer: 1
   playerSpawnMethod: 0
   spawnPrefabs:

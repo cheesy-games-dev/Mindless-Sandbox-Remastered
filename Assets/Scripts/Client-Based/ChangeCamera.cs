@@ -10,8 +10,10 @@ public class ChangeCamera : MonoBehaviourNetwork
 
     public InputActionProperty changeCameraInput;
 
+    public override bool AllowClientAuthorityOverride => throw new System.NotImplementedException();
+
     private void Update() {
-        if(!networkView.IsMine) return;
+        if(!IsMine) return;
         fpsCamera.SetActive(!thirdPerson);
         tpsCamera.SetActive(thirdPerson);
         tpsCamera.transform.position = fpsCamera.transform.position;

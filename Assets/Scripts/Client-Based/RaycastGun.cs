@@ -38,12 +38,12 @@ namespace Game {
                         }
                         if (weaponTarget != null && damage != 0) {
                             weaponTarget.TakeDamage(damage);
-                            if (weaponTarget.networkView.IsMine && weaponTarget.gameObject.name.Contains("Player")) {
+                            if (weaponTarget.IsMine && weaponTarget.gameObject.name.Contains("Player")) {
                                 Debug.Log("Friendly Fire");
                             }
                             else {
                                 if (weaponTarget.health > 0) {
-                                    networkView.RPC("GetPoints", RpcTarget.All, damage);
+                                    RPC("GetPoints", RpcTarget.All, damage);
                                     UIRefs.instance.scoreText.text = "+" + damage.ToString();
                                     scoreAnimator.ResetTrigger("Score");
                                     scoreAnimator.Play("Idle", 0);
@@ -60,7 +60,7 @@ namespace Game {
                     }
                 }
             }
-            networkView.GetComponent<Rigidbody>().AddForce(-target.forward * impactForce * 1.5f);
+            GetComponent<Rigidbody>().AddForce(-target.forward * impactForce * 1.5f);
         }
 
     }

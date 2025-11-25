@@ -25,27 +25,27 @@ public class Interactable : MonoBehaviourNetwork {
 
     [RPC]
     public void Pressed() {
-        networkView.RequestOwnership();
+        RequestOwnership();
         onPressedEvent.Invoke();
     }
     [RPC]
     public void Performed() {
-        networkView.RequestOwnership();
+        RequestOwnership();
         onPerformedEvent.Invoke();
         if (isToggleInteractable) {
-            networkView.RPC("Toggle", RpcTarget.All);
+            RPC("Toggle", RpcTarget.All);
         }
     }
     [RPC]
     public void Released() {
-        networkView.RequestOwnership();
+        RequestOwnership();
         onReleasedEvent.Invoke();
     }
 
     [RPC]
     public void Toggle() {
-        networkView.RequestOwnership();
-        if(networkView.IsMine) {
+        RequestOwnership();
+        if(IsMine) {
             isToggled = !isToggled;
         }
         if (isToggled) {

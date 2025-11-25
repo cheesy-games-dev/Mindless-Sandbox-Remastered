@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.Networking;
+using Game;
 
 public class GrenadeScript : MonoBehaviourNetwork
 {
@@ -18,9 +19,11 @@ public class GrenadeScript : MonoBehaviourNetwork
     Animator scoreAnimator;
     TMP_Text scoreText;
 
+    public override bool AllowClientAuthorityOverride => true;
+
     // Start is called before the first frame update
     private void Start() {
-        if (!networkView.IsMine) return;
+        if (!IsMine) return;
         countdown  = delay;
         scoreAnimator = GameObject.FindGameObjectWithTag("scoreUI").GetComponent<Animator>();
         scoreText = GameObject.FindGameObjectWithTag("scoreUI").GetComponentInChildren<TMP_Text>();
@@ -29,11 +32,11 @@ public class GrenadeScript : MonoBehaviourNetwork
     // Update is called once per frame
     private void Update()
     {
-        if (!networkView.IsMine)
+        if (!IsMine)
             return;
         countdown -= Time.deltaTime;
         if (countdown <= 0f && !hasExploded) {
-            networkView.RPC(nameof(Explode), RpcTarget.All);
+            RPC(nameof(Explode), RpcTarget.All);
             hasExploded = true;
         }
     }
@@ -52,12 +55,12 @@ public class GrenadeScript : MonoBehaviourNetwork
             WeaponTarget weaponTarget = nearbyObject.GetComponent<WeaponTarget>();
             if(weaponTarget != null) {
                 weaponTarget.TakeDamage(damage);
-                if (weaponTarget.networkView.IsMine && weaponTarget.gameObject.name.Contains("Player")) {
+                if (weaponTarget.IsMine && weaponTarget.gameObject.name.Contains("Player")) {
                     Debug.Log("Friendly Fire");
                 }
                 else {
                     if (weaponTarget.health > 0) {
-                        networkView.RPC("GetPoints", RpcTarget.All, damage);
+                        RPC("GetPoints", RpcTarget.All, damage);
                         scoreText.text = "+" + damage.ToString();
                         scoreAnimator.ResetTrigger("Score");
                         scoreAnimator.Play("Idle", 0);

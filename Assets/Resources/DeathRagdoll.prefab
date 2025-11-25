@@ -286,13 +286,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 952965909649530546}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 8291848798807737961}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
     spring: 0
@@ -334,13 +334,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 952965909649530546}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &982379781421993562
 GameObject:
   m_ObjectHideFlags: 0
@@ -466,13 +468,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1219940234868439003}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 7888526588782125278}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: -1}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: -1.9994009, y: 3.216267, z: 0.009804368}
-  serializedVersion: 2
   m_SwingAxis: {x: 1, y: 0, z: 0}
   m_TwistLimitSpring:
     spring: 0
@@ -514,13 +516,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1219940234868439003}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &1320950765717987124
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,6 +679,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -749,6 +756,9 @@ SkinnedMeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 3
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -982,13 +992,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2330976545090788229}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 49533389327902963}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: -0.0000013709068, y: 1.6536663, z: 0.0000008046628}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: -1}
   m_TwistLimitSpring:
     spring: 0
@@ -1030,13 +1040,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 2330976545090788229}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &2331374807333428535
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110,10 +1122,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 260248941256079898}
-  - component: {fileID: 1431166687275445065}
-  - component: {fileID: 2210994443776541662}
   - component: {fileID: -3619478846196019302}
   - component: {fileID: 6025708744259220892}
+  - component: {fileID: 3920633078190966161}
   m_Layer: 9
   m_Name: DeathRagdoll
   m_TagString: Enemy
@@ -1137,56 +1148,6 @@ Transform:
   - {fileID: 8856970860421366690}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1431166687275445065
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2794103787830521219}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 2
-  ObservedComponents:
-  - {fileID: 2210994443776541662}
-  - {fileID: 7576449017757365831}
-  - {fileID: 3662624360278021677}
-  - {fileID: 7428223652010857577}
-  - {fileID: 6045865815959954335}
-  - {fileID: 8262305244985698225}
-  - {fileID: 3044563091190796355}
-  - {fileID: 1992936340296349299}
-  - {fileID: 6207836729145272140}
-  - {fileID: 6123087958224736466}
-  - {fileID: 6483849281764310884}
-  - {fileID: 575430684014555177}
-  sceneViewId: 0
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
---- !u!114 &2210994443776541662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2794103787830521219}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_SynchronizePosition: 1
-  m_SynchronizeRotation: 1
-  m_SynchronizeScale: 1
-  m_UseLocal: 1
 --- !u!114 &-3619478846196019302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1199,6 +1160,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fb1bd5cea48d094fa04f8926c0992c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   timeUntilDeletion: 30
 --- !u!114 &6025708744259220892
 MonoBehaviour:
@@ -1212,6 +1176,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe37f0a1ecd7ef94da249d338068068b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3920633078190966161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2794103787830521219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  _assetId: 1176797700
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
 --- !u!1 &2889633760672125082
 GameObject:
   m_ObjectHideFlags: 0
@@ -1559,13 +1540,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3929280052521604229}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 8291848798807737961}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
     spring: 0
@@ -1607,13 +1588,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 3929280052521604229}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &4138690124660995237
 GameObject:
   m_ObjectHideFlags: 0
@@ -1771,13 +1754,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4468942735393139820}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 7529498745126156500}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0.0000011920931, y: 1.6536196, z: 0.0000005923212}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: -1}
   m_TwistLimitSpring:
     spring: 0
@@ -1819,13 +1802,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 4468942735393139820}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &4530315177426056520
 GameObject:
   m_ObjectHideFlags: 0
@@ -1919,13 +1904,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4530315177426056520}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 7888526588782125278}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: -1}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 1.9993976, y: 3.2161283, z: -0.001305081}
-  serializedVersion: 2
   m_SwingAxis: {x: -1, y: 0, z: 0}
   m_TwistLimitSpring:
     spring: 0
@@ -1967,13 +1952,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 4530315177426056520}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &5074609237389959774
 GameObject:
   m_ObjectHideFlags: 0
@@ -2067,13 +2054,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5074609237389959774}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 5375960021861073535}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
     spring: 0
@@ -2115,13 +2102,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 5074609237389959774}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &5147739107838205730
 GameObject:
   m_ObjectHideFlags: 0
@@ -2345,13 +2334,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6230009453516107874}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 3402400936615713703}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
     spring: 0
@@ -2393,13 +2382,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6230009453516107874}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &6249222036179110223
 GameObject:
   m_ObjectHideFlags: 0
@@ -2494,13 +2485,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6249222036179110223}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &6665551428559556682
 GameObject:
   m_ObjectHideFlags: 0
@@ -2592,13 +2585,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6665551428559556682}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 8291848798807737961}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
     spring: 0
@@ -2640,13 +2633,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6665551428559556682}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &6668447744529604019
 GameObject:
   m_ObjectHideFlags: 0
@@ -3025,13 +3020,13 @@ CharacterJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8656599170940266388}
+  serializedVersion: 3
   m_ConnectedBody: {fileID: 7888526588782125278}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: -0.0000009972138, y: 3.950494, z: 0.009020392}
-  serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
     spring: 0
@@ -3073,13 +3068,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 8656599170940266388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
+  m_Script: {fileID: 11500000, guid: ea6c46eab6fa41b4fb7da822422882c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_SynchronizeVelocity: 1
-  m_SynchronizeAngularVelocity: 0
-  m_TeleportEnabled: 0
-  m_TeleportIfDistanceGreaterThan: 3
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  isStatic: 0
+  getPhotonViewAutomatically: 1
+  transformView: {fileID: 0}
 --- !u!1 &8662932198064367339
 GameObject:
   m_ObjectHideFlags: 0

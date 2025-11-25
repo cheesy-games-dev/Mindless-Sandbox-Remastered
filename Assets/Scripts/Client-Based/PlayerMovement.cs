@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 namespace Game {
-    public class PlayerMovement : MonoBehaviour {
+    public class PlayerMovement : MonoBehaviourNetwork {
         [Header("Assignables")]
         public Transform playerCam;
         public Transform orientation;
@@ -30,7 +30,6 @@ namespace Game {
         [Header("Collisions")]
         public bool grounded;
         private Vector2 moveVector;
-        public NetworkView view;
         CapsuleCollider bodyCollider;
         float tempSpeed;
         float tempHeight;
@@ -76,7 +75,7 @@ namespace Game {
 
 
         private void FixedUpdate() {
-            if (!view.IsMine || !canMove)
+            if (!IsMine || !canMove)
                 return;
             Movement();
             // if (Physics.Raycast(transform.position, transform.forward, 0.5f, whatIsGround) && PlayerPrefs.GetInt("Mobile") == 1) Jump();
@@ -134,7 +133,7 @@ namespace Game {
         private void Update() {
             animator.SetBool("Fall", !grounded);
             // Animation
-            if (view.IsMine) {
+            if (IsMine) {
                 if (!crouching) {
                     if (moveVector.magnitude > 0.025f) {
                         animator.SetBool("Move", true);
@@ -144,7 +143,7 @@ namespace Game {
                     }
                 }
             }
-            if (!view.IsMine || Pause.IsPaused) {
+            if (!IsMine || Pause.IsPaused) {
                 moveVector.x = 0;
                 moveVector.y = 0;
                 x = 0;
@@ -167,11 +166,11 @@ namespace Game {
             }
             if (input.crouchInput.action.WasPressedThisFrame()) {
                 crouching = true;
-                view.RPC(nameof(StartCrouch), RpcTarget.All);
+                RPC(nameof(StartCrouch), RpcTarget.All);
             }
             else if (input.crouchInput.action.WasReleasedThisFrame()) {
                 crouching = false;
-                view.RPC(nameof(StopCrouch), RpcTarget.All);
+                RPC(nameof(StopCrouch), RpcTarget.All);
             }
             sensMultiplier = PlayerPrefs.GetFloat("Sens");
         }
@@ -279,7 +278,7 @@ namespace Game {
             var input = player.input.refs;
             float mouseX = 0;
             float mouseY = 0;
-            if (view.IsMine) {
+            if (IsMine) {
                 mouseX = input.lookInput.action.ReadValue<Vector2>().x * sensitivity * Time.fixedDeltaTime * sensMultiplier;
                 mouseY = input.lookInput.action.ReadValue<Vector2>().y * sensitivity * Time.fixedDeltaTime * sensMultiplier;
             }

@@ -4,9 +4,8 @@ using UnityEngine.Networking;
 
 namespace Game {
 
-    public class NewtonBlaster : MonoBehaviour {
+    public class NewtonBlaster : MonoBehaviourNetwork {
         public Animator holderAnimator;
-        [SerializeField] NetworkView view;
         [SerializeField] Transform target;
         [SerializeField] float maxGrabDistance = 10f, throwForce = 20f;
         [SerializeField] Transform objectHolder;
@@ -19,7 +18,6 @@ namespace Game {
         private Vector3 linePoint;
         float rotation;
         public Rigidbody grabbedRB;
-        public NetworkView grabbedView;
         public Grabbable grabbable;
         bool isGrabbed;
         bool deleteMode = false;
@@ -32,7 +30,6 @@ namespace Game {
         }
         private void OnDisable() {
             grabbedRB = null;
-            grabbedView = null;
             grabbable = null;
             StopNewtonBlaster(false);
             deleteMode = false;
@@ -50,7 +47,7 @@ namespace Game {
         }
         void Update() {
             holderAnimator.SetBool("Reload", false);
-            if (!view.IsMine || Pause.IsPaused)
+            if (!IsMine || Pause.IsPaused)
                 return;
             var input = NetworkPlayer.LocalPlayer.input.refs;
             if (isGrabbed) {
@@ -76,7 +73,6 @@ namespace Game {
                 if (input.rotateInput.action.WasPerformedThisFrame()) {
                     deleteMode = !deleteMode;
                     grabbedRB = null;
-                    grabbedView = null;
                     grabbable = null;
                     StopNewtonBlaster(false);
                 }
@@ -114,13 +110,12 @@ namespace Game {
             RaycastHit hit;
             if (Physics.Raycast(target.position, target.forward, out hit, maxGrabDistance)) {
                 Rigidbody tempGrabbedRB = hit.collider.gameObject.GetComponent<Rigidbody>();
-                NetworkView tempGrabbedView = hit.collider.gameObject.GetComponent<Grabbable>().networkView;
                 Grabbable tempGrabbable = hit.collider.gameObject.GetComponent<Grabbable>();
                 if (tempGrabbable.isStatic)
                     return;
                 if (tempGrabbable != null) {
                     audioSource.Play();
-                    tempGrabbedView.RequestOwnership();
+                    tempGrabbable.RequestOwnership();
                     if (tempGrabbedRB != null) {
                         tempGrabbedRB.AddForce(-hit.normal * throwForce, ForceMode.VelocityChange);
                     }
@@ -149,15 +144,14 @@ namespace Game {
             RaycastHit hit;
             if (Physics.Raycast(target.position, target.forward, out hit, maxGrabDistance)) {
                 grabbedRB = hit.collider.gameObject.GetComponent<Rigidbody>();
-                grabbedView = hit.collider.gameObject.GetComponent<Grabbable>().networkView;
                 grabbable = hit.collider.gameObject.GetComponent<Grabbable>();
                 if (grabbable != null) {
                     if (deleteMode) {
-                        Network.Destroy(grabbedView.gameObject);
+                        Network.Destroy(grabbable.gameObject);
                     }
                     else {
                         newtonParticle.Play();
-                        grabbedView.RequestOwnership();
+                        grabbable.RequestOwnership();
                         grabbedRB.isKinematic = true;
                         grabbedRB.useGravity = false;
                         rotation = grabbedRB.transform.eulerAngles.y;

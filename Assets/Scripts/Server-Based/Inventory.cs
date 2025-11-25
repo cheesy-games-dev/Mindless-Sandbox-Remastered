@@ -3,25 +3,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 namespace Game {
-    public class Inventory : MonoBehaviour {
-        [SerializeField] NetworkView view;
+    public class Inventory : MonoBehaviourNetwork {
         [SerializeField] PlayerList playerList;
 
         private void Start() {
             playerList = FindAnyObjectByType<PlayerList>();
         }
 
-        private void Update() {
-            view = NetworkPlayer.LocalPlayer.networkView;
-
-        }
 
         public void SwitchPrimaryWeapon(int selectedWeapon) {
-            view.RPC("SwitchPrimaryWeapon", RpcTarget.All, selectedWeapon);
+            RPC("SwitchPrimaryWeapon", RpcTarget.All, selectedWeapon);
         }
 
         public void SwitchSecondaryWeapon(int selectedWeapon) {
-            view.RPC("SwitchSecondaryWeapon", RpcTarget.All, selectedWeapon);
+            RPC("SwitchSecondaryWeapon", RpcTarget.All, selectedWeapon);
         }
     }
 }

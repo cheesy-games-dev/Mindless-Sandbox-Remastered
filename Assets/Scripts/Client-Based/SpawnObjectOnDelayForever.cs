@@ -1,3 +1,4 @@
+using Mirror;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -16,7 +17,7 @@ public class SpawnObjectOnDelayForever : MonoBehaviour
         if (canSpawnObject) {
             canSpawnObject = false;
             GameObject spawnedObject = Network.Instantiate(spawnObject, transform.position, transform.rotation);           
-            spawnedObject.GetComponent<NetworkView>().transform.parent = parent;
+            spawnedObject.GetComponentInParent<NetworkIdentity>().transform.parent = parent;
             Invoke(nameof(ResetCanSpawnValue), 30f);           
         }
     }

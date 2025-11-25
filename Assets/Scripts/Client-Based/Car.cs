@@ -27,6 +27,8 @@ public class Car : MonoBehaviourNetwork
 
     public AudioSource engineSound;
 
+    public override bool AllowClientAuthorityOverride => true;
+
     private void Start() {
         isSeated = false;
         engineSound.enabled = false;
@@ -49,7 +51,7 @@ public class Car : MonoBehaviourNetwork
         {
             gameObject.SetActive(isSeated);
         }
-        if (!networkView.IsMine)
+        if (!IsMine)
         {
             return;
         }

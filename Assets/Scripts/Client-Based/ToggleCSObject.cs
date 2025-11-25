@@ -5,22 +5,21 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 
-public class ToggleLight : MonoBehaviour
+public class ToggleLight : MonoBehaviourNetwork
 {
     public InputActionProperty myActionProperty;
     public Light myLight;
     public bool toggled;
-    public NetworkView view;
     private void Start() {
         myLight = GetComponent<Light>();
-        if (!view.IsMine) {
+        if (!IsMine) {
             Destroy(myLight);
             Destroy(this);
         }
     }
 
     private void Update() {
-        if (myActionProperty.action.WasPressedThisFrame() && view.IsMine) {
+        if (myActionProperty.action.WasPressedThisFrame() && IsMine) {
             toggled = !toggled;
             myLight.enabled = toggled;
         }

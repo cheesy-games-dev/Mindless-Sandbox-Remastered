@@ -14,6 +14,7 @@ namespace Game {
         public TMP_Text PointText = null;
         public TMP_Text DeathText = null;
         public Animator damageVignette = null;
+        public Slider healthBar;
         private void Awake() {
             instance = this;
         }

@@ -6,7 +6,6 @@ using UnityEngine.UI;
 using UnityEngine.Networking;
 using Game;
 
-[RequireComponent(typeof(NetworkView))]
 public class GameManager : MonoBehaviourNetwork
 {
     public float maxPoints;
@@ -47,11 +46,6 @@ public class GameManager : MonoBehaviourNetwork
 
     void Start()
     {
-        NetworkView photonView = GetComponent<NetworkView>();
-        if (!Exists(photonView))
-        {
-            photonView = gameObject.AddComponent<NetworkView>();
-        }
         musicSource = GetComponent<AudioSource>();
 
         if (maxPoint_TMP != null) {
@@ -84,9 +78,6 @@ public class GameManager : MonoBehaviourNetwork
             spawnMenu.enabled = true;
             hostPreJoinAndClientPreJoin[0].SetActive(Network.IsHost);
             hostPreJoinAndClientPreJoin[1].SetActive(!Network.IsHost);
-            if (Network.IsHost) {
-                networkView.RequestOwnership();
-            }
         }
         else if (gameMode != GameMode.Deathmatch) {
             for (int i = 0; i < onlyDeathmatchElements.Length; i++) {
@@ -98,7 +89,7 @@ public class GameManager : MonoBehaviourNetwork
     public void StartGame() {
         isStarted = true;
         UIRefs.instance.spawnButton.interactable = true;
-        networkView.RPC("StartGameRPC", RpcTarget.All);
+        RPC("StartGameRPC", RpcTarget.All);
     }
 
     [RPC]
@@ -127,7 +118,7 @@ public class GameManager : MonoBehaviourNetwork
 
     public void ChangeMaxPoints(float value) {
         if (maxPoint_TMP != null) {
-            networkView.RPC("ChangeMaxPointsRPC", RpcTarget.All, value);
+            RPC("ChangeMaxPointsRPC", RpcTarget.All, value);
         }
     }
 
@@ -139,7 +130,7 @@ public class GameManager : MonoBehaviourNetwork
 
     public void ChangeMaxTimer(float value) {
         if (maxPoint_TMP != null) {
-            networkView.RPC(nameof(ChangeMaxTimerRPC), RpcTarget.All, value);
+            RPC(nameof(ChangeMaxTimerRPC), RpcTarget.All, value);
         }
     }
 
@@ -178,7 +169,7 @@ public class GameManager : MonoBehaviourNetwork
         if (PreviewCamera.instance)
         {
             AudioListener aL = PreviewCamera.instance.GetComponent<AudioListener>();
-            bool spawned = NetworkManager.LocalPlayerHasSpawned();
+            bool spawned = NetworkPlayer.LocalPlayer;
 
             if (Exists(aL))
             {
@@ -200,7 +191,7 @@ public class GameManager : MonoBehaviourNetwork
                 }
             }
             if (Network.IsHost) {
-                networkView.RequestOwnership();
+                RequestOwnership();
             }
         }
         if(gameMode == GameMode.Deathmatch) {
@@ -216,8 +207,7 @@ public class GameManager : MonoBehaviourNetwork
             if ((PlayerList.instance.player.points >= maxPoints && gameRunning) || (timer <= 0)) {
                 UIRefs.instance.gameEndText.GetComponent<Animator>().Play("Splash");
                 UIRefs.instance.gameEndText.text = PlayerList.instance.Text_playerName.text + " " + "Wins";
-                NetworkView view = GetComponent<NetworkView>();
-                networkView.RPC("EndGameRPC", RpcTarget.All);
+                RPC("EndGameRPC", RpcTarget.All);
                 Invoke(nameof(EndGame), 3.5f);
             }
             if (PlayerList.instance.player.points >= maxPoints / 1.25f) {
@@ -231,9 +221,6 @@ public class GameManager : MonoBehaviourNetwork
             // Host Migration
             hostPreJoinAndClientPreJoin[0].SetActive(Network.IsHost);
             hostPreJoinAndClientPreJoin[1].SetActive(!Network.IsHost);
-            if (Network.IsHost) {
-                networkView.RequestOwnership();
-            }
         }
         Debug.ClearDeveloperConsole();
     }

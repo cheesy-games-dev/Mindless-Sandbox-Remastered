@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8335154026609424224}
   - component: {fileID: 4710876228490257755}
   - component: {fileID: -5441621979190697387}
+  - component: {fileID: 4684945661424735315}
   m_Layer: 0
   m_Name: EmptyPrefab
   m_TagString: Untagged
@@ -45,6 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fb1bd5cea48d094fa04f8926c0992c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   timeUntilDeletion: 0
 --- !u!114 &-5441621979190697387
 MonoBehaviour:
@@ -58,3 +62,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe37f0a1ecd7ef94da249d338068068b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4684945661424735315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4468065254910109488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  _assetId: 822596526
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0

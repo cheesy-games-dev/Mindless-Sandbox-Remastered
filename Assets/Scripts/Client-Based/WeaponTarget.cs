@@ -22,29 +22,19 @@ namespace Game {
         bool isPlayer = false;
         [SerializeField]
         bool canRespawn = false;
-        [SerializeField]
-        Transform[] defaultSpawnPoint;
 
         public bool isDead;
 
         private void Awake() {
             maxHealth = health;
             isDead = false;
-            if (!networkView.IsMine && !isPlayer)
+            if (!IsMine && !isPlayer)
                 return;
-            try {
-                defaultSpawnPoint = FindAnyObjectByType<NetworkManager>().spawnPoints;
-            }
-            catch (System.Exception e) {
-                if (!isPlayer)
-                    return;
-                Debug.Log(e);
-            }
         }
 
         private void Update() {
-            if (networkView.IsMine && (isDead || health <= 0) && canRespawn) {
-                networkView.RPC(nameof(RespawnRPC), RpcTarget.All);
+            if (IsMine && (isDead || health <= 0) && canRespawn) {
+                RPC(nameof(RespawnRPC), RpcTarget.All);
             }
             if (health > maxHealth) {
                 health = maxHealth;
@@ -52,13 +42,13 @@ namespace Game {
             else if (health < 0) {
                 health = 0;
             }
-            if (!GameManager.Exists(UIRefs.instance.respawnButton) && NetworkManager.LocalPlayerHasSpawned()) {
+            if (!GameManager.Exists(UIRefs.instance.respawnButton) && NetworkPlayer.LocalPlayer) {
                 try {
                     UIRefs.instance.respawnButton.onClick.AddListener(() => {
-                        if (networkView.IsMine && canRespawn) {
-                            networkView.RPC("SetDeathCounter", RpcTarget.All);
+                        if (IsMine && canRespawn) {
+                            RPC("SetDeathCounter", RpcTarget.All);
                             isDead = true;
-                            networkView.RPC(nameof(RespawnRPC), RpcTarget.All);
+                            RPC(nameof(RespawnRPC), RpcTarget.All);
                         }
                     });
                 }
@@ -75,12 +65,12 @@ namespace Game {
 
         [RPC]
         public void TeleportObject() {
-            int x = Random.Range(0, defaultSpawnPoint.Length);
-            GetComponent<Rigidbody>().position = defaultSpawnPoint[x].position;
-            GetComponent<Rigidbody>().rotation = defaultSpawnPoint[x].rotation;
+            var transform = NetworkManager.singleton.GetStartPosition();
+            GetComponent<Rigidbody>().position = transform.position;
+            GetComponent<Rigidbody>().rotation = transform.rotation;
         }
         void RespawnTimer() {
-            networkView.RPC(nameof(RespawnRPC), RpcTarget.All);
+            RPC(nameof(RespawnRPC), RpcTarget.All);
         }
         [RPC]
         void RespawnRPC() {
@@ -90,7 +80,7 @@ namespace Game {
             if (interactor != null && interactor.isSeated) {
                 interactor.isSeated = false;
             }
-            networkView.RPC(nameof(TeleportObject), RpcTarget.All);
+            RPC(nameof(TeleportObject), RpcTarget.All);
             health = maxHealth;
             TakeDamage(0);
             RespawnEvent.Invoke();
@@ -110,8 +100,8 @@ namespace Game {
         }
 
         public void TakeDamage(float amount) {
-            networkView.RPC("RPC_TakeDamage", RpcTarget.All, amount);
-            if (isPlayer && networkView.IsMine)
+            RPC("RPC_TakeDamage", RpcTarget.All, amount);
+            if (isPlayer && IsMine)
                 UIRefs.instance.healthBar.value = health;
             health -= amount;
             DamageEvent.Invoke();
@@ -120,14 +110,14 @@ namespace Game {
                 health = 0;
                 DeathEvent.Invoke();
                 if (isPlayer) {
-                    networkView.RPC("SetDeathCounter", RpcTarget.All);
+                    RPC("SetDeathCounter", RpcTarget.All);
                 }
             }
         }
 
         [RPC]
         internal void RPC_TakeDamage(float damage) {
-            if (!networkView.IsMine)
+            if (!IsMine)
                 return;
             health -= damage;
             DamageEvent.Invoke();

@@ -12,6 +12,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 846a53fe604f56b47b991d59ab624ace, type: 3}
   m_Name: InputRefs
   m_EditorClassIdentifier: 
+  moveInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Move Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: efea8064-8963-4494-8976-4b3d58dd3688
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: -2332343719276336896, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  jumpInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Jump Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: ee57bcb3-1b12-4219-9369-890805dbe9d6
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: -8952877821347578394, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  crouchInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Crouch Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: f379e815-c291-4b63-96eb-2c1d0f888708
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 2948144899831433868, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  lookInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Look Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: bdc067d9-a331-4363-945d-ded5b6ba6996
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 5088899705229489676, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
   shootInput:
     m_UseReference: 1
     m_Action:
@@ -43,6 +91,42 @@ MonoBehaviour:
       m_Type: 0
       m_ExpectedControlType: 
       m_Id: 6b0b1c5b-c7b5-490e-83b5-de4d16b2b749
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: -9144943221082601901, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  grabInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Grab Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 71ebb990-d64a-42fb-bb49-c994372295d2
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 5945210674119568959, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  launchInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Launch Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 16b31f19-938a-4285-b41e-e01133a261b1
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 636311796354552635, guid: 1c2a98e093ca7b04fa83a7dad7202921, type: 3}
+  rotateInput:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Rotate Input
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: d945964f-ae46-4aee-bcd1-da360e2c3d34
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []

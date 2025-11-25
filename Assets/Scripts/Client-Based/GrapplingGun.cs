@@ -25,7 +25,7 @@ public class GrapplingGun : MonoBehaviourNetwork {
     }
 
     void Update() {
-        if (!networkView.IsMine || Pause.IsPaused) {
+        if (!IsMine || Pause.IsPaused) {
             StopGrapple();
             return;     
         }

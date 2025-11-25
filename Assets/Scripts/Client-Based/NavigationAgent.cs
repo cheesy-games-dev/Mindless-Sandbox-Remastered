@@ -5,9 +5,8 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Networking;
 
-public class NavigationAgent : NetworkBehaviour
+public class NavigationAgent : MonoBehaviourNetwork
 {
-    public NetworkView view;
     public float DetectionRange = 5f;
     public float PatrolSpeed = 5f;
     public float ChaseSpeed = 7.5f;
@@ -18,7 +17,6 @@ public class NavigationAgent : NetworkBehaviour
     public Animator animator;
 
     private IEnumerator Start() {
-        view = GetComponentInParent<NetworkView>();
         points = GameObject.FindGameObjectWithTag("Points").GetComponentsInChildren<Transform>();
         agent = GetComponent<NavMeshAgent>();
         agent.speed = PatrolSpeed;
@@ -29,7 +27,7 @@ public class NavigationAgent : NetworkBehaviour
 
     void Update()
     {
-        if (view.IsMine)
+        if (IsMine)
         {
             agent.enabled = true;
             players = GameObject.FindGameObjectsWithTag(tagString);

@@ -12,6 +12,8 @@ public class Grabbable : MonoBehaviourNetwork
     public bool getPhotonViewAutomatically = true;
     public NetworkTransformUnreliable transformView;
 
+    public override bool AllowClientAuthorityOverride => true;
+
     private void Start() {
         if(getPhotonViewAutomatically){
             transformView = GetComponent<NetworkTransformUnreliable>();

@@ -20,7 +20,7 @@ public class ChatScript : MonoBehaviour
             }
         }
         GameObject chatItemObject = Network.Instantiate(chatItem.name, Vector3.zero, Quaternion.identity);
-        chatItemObject.GetComponent<NetworkView>().RPC(nameof(chatItem.ReceiveMessageServerRPC), RpcTarget.All, Network.NickName, message);
+        chatItemObject.GetComponent<ChatItem>().RPC(nameof(chatItem.ReceiveMessageServerRPC), RpcTarget.All, Network.NickName, message);
         Invoke(nameof(Cooldown), 5f);
     }
 

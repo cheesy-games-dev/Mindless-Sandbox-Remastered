@@ -76,7 +76,7 @@ namespace Game {
             holderAnimator.SetBool("Reload", reloading);
         }
         public virtual void Update() {
-            if (!networkView.IsMine || Pause.IsPaused) {
+            if (!IsMine || Pause.IsPaused) {
                 playerCamera.fieldOfView = tempfov;
                 damage = tempDamage;
                 bulletSpreadAmount = tempSpread;
