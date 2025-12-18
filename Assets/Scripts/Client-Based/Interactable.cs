@@ -1,58 +1,20 @@
-using Mirror;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Networking;
 
-public class Interactable : MonoBehaviourNetwork {
-    // Serialized
-    [SerializeField]
-    UnityEvent onPressedEvent;
-    [SerializeField]
-    UnityEvent onPerformedEvent;
-    [SerializeField]
-    UnityEvent onReleasedEvent;
-    [SerializeField]
-    UnityEvent ToggleOn;
-    [SerializeField]
-    UnityEvent ToggleOff;
-    [SerializeField]
-    bool isToggleInteractable;
-    [SerializeField, SyncVar]
-    public bool isToggled = false;
+public class Interactable : MonoBehaviour {
+    public UnityEvent onInteract;
+    public UnityEvent onRelease;
 
-    void Start () {
+    public bool Interacting {
+        get; protected set;
     }
-
-    [RPC]
     public void Pressed() {
-        RequestOwnership();
-        onPressedEvent.Invoke();
+        Interacting = true;
+        onInteract.Invoke();
     }
-    [RPC]
-    public void Performed() {
-        RequestOwnership();
-        onPerformedEvent.Invoke();
-        if (isToggleInteractable) {
-            RPC("Toggle", RpcTarget.All);
-        }
-    }
-    [RPC]
     public void Released() {
-        RequestOwnership();
-        onReleasedEvent.Invoke();
-    }
-
-    [RPC]
-    public void Toggle() {
-        RequestOwnership();
-        if(IsMine) {
-            isToggled = !isToggled;
-        }
-        if (isToggled) {
-            ToggleOn.Invoke();
-        }
-        else {
-            ToggleOff.Invoke();
-        }
+        Interacting = false;
+        onRelease.Invoke();
     }
 }

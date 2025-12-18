@@ -14,4 +14,6 @@ public class InputRefs : ScriptableObject
     public InputActionProperty grabInput;
     public InputActionProperty launchInput;
     public InputActionProperty rotateInput;
+    public InputActionProperty noclipInput;
+    public InputActionProperty changeCameraInput;
 }

@@ -1,11 +1,9 @@
-using Mirror;
 using UnityEngine;
-using UnityEngine.Networking;
 
-public class Car : MonoBehaviourNetwork
+public class Car : MonoBehaviour
 {
     public Transform seat;
-    [SyncVar] public bool isSeated;
+    public bool isSeated;
     //[SerializeField] private Transform carCameraPosition;
     public float horizontal, vertical;
     public GameObject[] enableGameObjectWhenSeated;
@@ -27,8 +25,6 @@ public class Car : MonoBehaviourNetwork
 
     public AudioSource engineSound;
 
-    public override bool AllowClientAuthorityOverride => true;
-
     private void Start() {
         isSeated = false;
         engineSound.enabled = false;
@@ -37,7 +33,6 @@ public class Car : MonoBehaviourNetwork
         transform.rotation = Quaternion.Euler(0 , transform.rotation.eulerAngles.y, 0);
     }
 
-    [RPC]
     public void ToggleSeat(int playerId = -1) {
         isSeated = !isSeated;
         playerId = -1;
@@ -51,12 +46,6 @@ public class Car : MonoBehaviourNetwork
         {
             gameObject.SetActive(isSeated);
         }
-        if (!IsMine)
-        {
-            return;
-        }
-        else
-        {
             if (isSeated)
             {
 
@@ -75,12 +64,6 @@ public class Car : MonoBehaviourNetwork
                     transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles + new Vector3(0f, turnInput * turnStrength * Time.deltaTime, 0f));
                 }
             }
-        }
-        if (!isSeated)
-        {
-            engineSound.enabled = false;
-            speedInput = 0f;
-        }
     }
 
     private void FixedUpdate() {

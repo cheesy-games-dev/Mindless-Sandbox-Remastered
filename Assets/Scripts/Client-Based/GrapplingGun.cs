@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 
-public class GrapplingGun : MonoBehaviourNetwork {
+public class GrapplingGun :  MonoBehaviour{
 
     private LineRenderer lr;
     private Vector3 grapplePoint;
@@ -25,7 +25,7 @@ public class GrapplingGun : MonoBehaviourNetwork {
     }
 
     void Update() {
-        if (!IsMine || Pause.IsPaused) {
+        if (Pause.IsPaused) {
             StopGrapple();
             return;     
         }

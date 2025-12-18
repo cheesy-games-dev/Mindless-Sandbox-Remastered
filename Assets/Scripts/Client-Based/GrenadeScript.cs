@@ -1,16 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.Networking;
 using Game;
-
-public class GrenadeScript : MonoBehaviourNetwork
+public class GrenadeScript : MonoBehaviour
 {
     public float delay = 3f;
     public float radius = 6f;
     public float force = 500f;
-    public float damage = 50f;
+    public uint damage = 50;
 
     public GameObject explosionEffect;
 
@@ -19,11 +15,8 @@ public class GrenadeScript : MonoBehaviourNetwork
     Animator scoreAnimator;
     TMP_Text scoreText;
 
-    public override bool AllowClientAuthorityOverride => true;
-
     // Start is called before the first frame update
     private void Start() {
-        if (!IsMine) return;
         countdown  = delay;
         scoreAnimator = GameObject.FindGameObjectWithTag("scoreUI").GetComponent<Animator>();
         scoreText = GameObject.FindGameObjectWithTag("scoreUI").GetComponentInChildren<TMP_Text>();
@@ -32,18 +25,15 @@ public class GrenadeScript : MonoBehaviourNetwork
     // Update is called once per frame
     private void Update()
     {
-        if (!IsMine)
-            return;
         countdown -= Time.deltaTime;
         if (countdown <= 0f && !hasExploded) {
-            RPC(nameof(Explode), RpcTarget.All);
+            Explode();
             hasExploded = true;
         }
     }
 
-    [RPC]
     public void Explode() {
-        GameObject explosion = Network.Instantiate(explosionEffect, transform.position, Quaternion.identity);
+        GameObject explosion = Instantiate(explosionEffect, transform.position, Quaternion.identity);
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius);
 
         foreach (Collider nearbyObject in colliders) {
@@ -52,29 +42,11 @@ public class GrenadeScript : MonoBehaviourNetwork
                 rb.AddExplosionForce(force, transform.position, radius);
             }
 
-            WeaponTarget weaponTarget = nearbyObject.GetComponent<WeaponTarget>();
+            IDamagable weaponTarget = nearbyObject.GetComponent<IDamagable>();
             if(weaponTarget != null) {
-                weaponTarget.TakeDamage(damage);
-                if (weaponTarget.IsMine && weaponTarget.gameObject.name.Contains("Player")) {
-                    Debug.Log("Friendly Fire");
-                }
-                else {
-                    if (weaponTarget.health > 0) {
-                        RPC("GetPoints", RpcTarget.All, damage);
-                        scoreText.text = "+" + damage.ToString();
-                        scoreAnimator.ResetTrigger("Score");
-                        scoreAnimator.Play("Idle", 0);
-                        scoreAnimator.SetTrigger("Score");
-                    }
-                    else {
-                        scoreText.text = "Target Down!";
-                        scoreAnimator.ResetTrigger("Score");
-                        scoreAnimator.Play("Idle", 0);
-                        scoreAnimator.SetTrigger("Score");
-                    }
-                }              
+                weaponTarget.TakeHP(damage);           
             }
-            Network.Destroy(gameObject);
+            Destroy(gameObject);
         }       
     }
 }

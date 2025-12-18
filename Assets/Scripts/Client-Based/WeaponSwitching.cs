@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 
-public class WeaponSwitching : MonoBehaviourNetwork
+public class WeaponSwitching : MonoBehaviour
 {
     public int selectedWeapon = 0;
     public InputActionProperty switchInput;
@@ -29,7 +29,7 @@ public class WeaponSwitching : MonoBehaviourNetwork
     // Update is called once per frame
     void Update()
     {
-        if (!IsMine || Pause.IsPaused) return;
+        if (Pause.IsPaused) return;
         float switchValue = switchInput.action.ReadValue<float>();
         if(switchValue >= 0.5f && switchInput.action.WasPerformedThisFrame()) {
             if (!canSwitch) return;
@@ -105,7 +105,6 @@ public class WeaponSwitching : MonoBehaviourNetwork
     void SelectWeapon() {
         canSwitch = false;
         Invoke(nameof(ResetCooldown), delay);
-        RPC("SelectWeapon", RpcTarget.All, selectedWeapon);
         int i = 0;
         foreach (Transform weapon in weaponsPivot) {
             if (i == selectedWeapon) {

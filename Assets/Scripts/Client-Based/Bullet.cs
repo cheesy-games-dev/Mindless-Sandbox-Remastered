@@ -9,11 +9,11 @@ public class Bullet : MonoBehaviour
 
     public void SetDamage(float amount) {
         damage = amount;
-        Network.Destroy(gameObject);
+        Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.tag == "IgnoreBullet") return;
-        Network.Destroy(gameObject);
+        Destroy(gameObject);
     }
 }

@@ -1,14 +1,12 @@
-using Mirror;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace Game {
 
-    public class ExplodeScript : MonoBehaviourNetwork {
+    public class ExplodeScript : MonoBehaviour {
         public float delay = 3f;
         public float radius = 6f;
         public float force = 500f;
-        public float damage = 50f;
+        public uint damage = 50;
 
         public GameObject explosionEffect;
 
@@ -17,18 +15,14 @@ namespace Game {
         bool hasExploded = false;
         // Start is called before the first frame update
         private void Start() {
-            if (!IsMine)
-                return;
             countdown = delay;
         }
 
         // Update is called once per frame
         private void Update() {
-            if (!IsMine || !detonate)
-                return;
             countdown -= Time.deltaTime;
             if (countdown <= 0f && !hasExploded) {
-                RPC(nameof(Explode), RpcTarget.All);
+                Explode();
                 hasExploded = true;
             }
         }
@@ -37,9 +31,8 @@ namespace Game {
             detonate = true;
         }
 
-        [RPC]
         public void Explode() {
-            GameObject explosion = Network.Instantiate(explosionEffect, transform.position, Quaternion.identity);
+            GameObject explosion = Instantiate(explosionEffect, transform.position, Quaternion.identity);
             Collider[] colliders = Physics.OverlapSphere(transform.position, radius);
 
             foreach (Collider nearbyObject in colliders) {
@@ -47,11 +40,11 @@ namespace Game {
                 if (rb != null) {
                     rb.AddExplosionForce(force, transform.position, radius);
                 }
-                WeaponTarget weaponTarget = nearbyObject.GetComponent<WeaponTarget>();
-                if (weaponTarget != null) {
-                    weaponTarget.TakeDamage(damage);
+                var damagable = nearbyObject.GetComponent<IDamagable>();
+                if (damagable != null) {
+                    damagable.TakeHP(damage);
                 }
-                Network.Destroy(gameObject);
+                Destroy(gameObject);
             }
         }
 

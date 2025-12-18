@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 namespace Game {
-    public class Interactor : MonoBehaviourNetwork {
+    public class Interactor : MonoBehaviour {
         [SerializeField]
         InputActionProperty specialInput;
         [SerializeField]
@@ -12,18 +12,16 @@ namespace Game {
         [SerializeField]
         GameObject interactionUI;
         public bool isSeated;
-        NetworkPlayer networkPlayer;
+        Player networkPlayer;
         Car car;
 
         private void Start() {
             isSeated = false;
-            networkPlayer = GetComponent<NetworkPlayer>();
+            networkPlayer = GetComponent<Player>();
             interactionUI = GameObject.FindGameObjectWithTag("interactionUI");
         }
 
         private void Update() {
-            if (!IsMine)
-                return;
             BasicInteractor();
             CarInteractor();
             InteractionUI();
@@ -33,20 +31,11 @@ namespace Game {
             if (Physics.Raycast(target.position, target.forward, out RaycastHit hit, 5f)) {
                 Interactable interactable = hit.transform.gameObject.GetComponent<Interactable>();
                 if (interactable != null) {
-                    if (interactInput.action.WasPressedThisFrame()) {
-                        Debug.Log("WasPressedThisFrame");
-                        interactable.RequestOwnership();
-                        interactable.RPC("Pressed", RpcTarget.All);
-                    }
                     if (interactInput.action.WasPerformedThisFrame()) {
-                        Debug.Log("WasPerformedThisFrame");
-                        interactable.RequestOwnership();
-                        interactable.RPC("Performed", RpcTarget.All);
+                        interactable.Pressed();
                     }
                     if (interactInput.action.WasReleasedThisFrame()) {
-                        Debug.Log("WasReleasedThisFrame");
-                        interactable.RequestOwnership();
-                        interactable.RPC("Released", RpcTarget.All);
+                        interactable.Released();
                     }
                 }
             }
@@ -56,10 +45,8 @@ namespace Game {
             if (Physics.Raycast(target.position, target.forward, out RaycastHit hit, 5f) && interactInput.action.WasPerformedThisFrame()) {
                 car = hit.transform.gameObject.GetComponent<Car>();
                 if (car != null) {
-                    car.RPC(nameof(Car.ToggleSeat), RpcTarget.All);
+                    car.ToggleSeat();
                     Debug.Log("WasPerformedThisFrame");
-                    car.RequestOwnership();
-                    car.RPC("ToggleSeat", RpcTarget.All, !car.isSeated ? networkPlayer.playerId : -1);
                     isSeated = car.isSeated;
                 }
             }

@@ -1,11 +1,10 @@
-using Mirror;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Networking;
 
-public class NavigationAgent : MonoBehaviourNetwork
+public class NavigationAgent : MonoBehaviour
 {
     public float DetectionRange = 5f;
     public float PatrolSpeed = 5f;
@@ -27,8 +26,6 @@ public class NavigationAgent : MonoBehaviourNetwork
 
     void Update()
     {
-        if (IsMine)
-        {
             agent.enabled = true;
             players = GameObject.FindGameObjectsWithTag(tagString);
 
@@ -66,13 +63,7 @@ public class NavigationAgent : MonoBehaviourNetwork
             if (target != null)
             {
                     agent.destination = target.transform.position;
-            }
-        }
-        else
-        {
-            agent.enabled = false;
-            
-        }
+            }      
     }
 
     void Chase(Transform target)

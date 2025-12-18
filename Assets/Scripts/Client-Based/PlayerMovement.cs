@@ -3,17 +3,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 namespace Game {
-    public class PlayerMovement : MonoBehaviourNetwork {
+    public class PlayerMovement : MonoBehaviour {
         [Header("Assignables")]
         public Transform playerCam;
         public Transform orientation;
         public LayerMask whatIsGround;
-        private Rigidbody rb;        
+        public Rigidbody rb;        
         public Animator animator;
         private float xRotation;
         public float sensitivity = 50f;
         private float sensMultiplier = 1.5f;
-        public NetworkPlayer player;
+        public Player player;
         [Header("Movement")]
         public float moveSpeed = 1250f;
         public float maxSpeed = 10f;
@@ -29,11 +29,11 @@ namespace Game {
 
         [Header("Collisions")]
         public bool grounded;
-        private Vector2 moveVector;
-        CapsuleCollider bodyCollider;
-        float tempSpeed;
-        float tempHeight;
-        float tempMass;
+        internal Vector2 moveVector;
+        public CapsuleCollider bodyCollider;
+        internal float tempSpeed;
+        internal float tempHeight;
+        internal float tempMass;
 
         // Slide Force
         public float slideForce = 250;
@@ -75,7 +75,7 @@ namespace Game {
 
 
         private void FixedUpdate() {
-            if (!IsMine || !canMove)
+            if (!canMove)
                 return;
             Movement();
             // if (Physics.Raycast(transform.position, transform.forward, 0.5f, whatIsGround) && PlayerPrefs.GetInt("Mobile") == 1) Jump();
@@ -132,18 +132,15 @@ namespace Game {
 
         private void Update() {
             animator.SetBool("Fall", !grounded);
-            // Animation
-            if (IsMine) {
-                if (!crouching) {
+            if (!crouching) {    
                     if (moveVector.magnitude > 0.025f) {
                         animator.SetBool("Move", true);
                     }
                     else {
                         animator.SetBool("Move", false);
                     }
-                }
             }
-            if (!IsMine || Pause.IsPaused) {
+            if (Pause.IsPaused) {
                 moveVector.x = 0;
                 moveVector.y = 0;
                 x = 0;
@@ -166,16 +163,15 @@ namespace Game {
             }
             if (input.crouchInput.action.WasPressedThisFrame()) {
                 crouching = true;
-                RPC(nameof(StartCrouch), RpcTarget.All);
+                StartCrouch();
             }
             else if (input.crouchInput.action.WasReleasedThisFrame()) {
                 crouching = false;
-                RPC(nameof(StopCrouch), RpcTarget.All);
+                StopCrouch();
             }
             sensMultiplier = PlayerPrefs.GetFloat("Sens");
         }
 
-        [RPC]
         public void StartCrouch() {
             animator.SetBool("Crouch", true);
             bodyCollider.height = tempHeight / 1.6f;
@@ -188,7 +184,6 @@ namespace Game {
             }
         }
 
-        [RPC]
         public void StopCrouch() {
             animator.SetBool("Crouch", false);
             bodyCollider.height = tempHeight;
@@ -278,7 +273,7 @@ namespace Game {
             var input = player.input.refs;
             float mouseX = 0;
             float mouseY = 0;
-            if (IsMine) {
+            if (Pause.IsPaused) {
                 mouseX = input.lookInput.action.ReadValue<Vector2>().x * sensitivity * Time.fixedDeltaTime * sensMultiplier;
                 mouseY = input.lookInput.action.ReadValue<Vector2>().y * sensitivity * Time.fixedDeltaTime * sensMultiplier;
             }

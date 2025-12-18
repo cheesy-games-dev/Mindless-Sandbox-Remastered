@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 using UnityEngine.Serialization;
 
 namespace Game {
-    public abstract class Gun : MonoBehaviourNetwork {
+    public abstract class Gun : MonoBehaviour {
         public Animator holderAnimator;
         public InputRefs InputRefs;
         [Header("Values")]
@@ -76,7 +76,7 @@ namespace Game {
             holderAnimator.SetBool("Reload", reloading);
         }
         public virtual void Update() {
-            if (!IsMine || Pause.IsPaused) {
+            if (Pause.IsPaused) {
                 playerCamera.fieldOfView = tempfov;
                 damage = tempDamage;
                 bulletSpreadAmount = tempSpread;
